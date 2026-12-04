@@ -779,7 +779,7 @@ footer a:hover{color:var(--fg)}
     // Dom 06/12
     {d:'2026-12-06', t:'13h30', dur:115, title:'Tottenham x Arsenal', comp:'Premier League · clássico do norte de Londres', tag:'Futebol'},
     {d:'2026-12-06', t:'15h', label:'15h e 18h05', dur:330, title:'Domingo de NFL', comp:'Semana 13 da temporada regular', tv:'Game Pass e DAZN', tag:'NFL'},
-    {d:'2026-12-06', t:'16h', dur:130, title:'Grêmio x Palmeiras', comp:'Final da Copa do Brasil · jogo único no Mané Garrincha', tv:'Globo, SporTV e Prime Video', tag:'Futebol'},
+    {d:'2026-12-06', t:'16h', dur:130, title:'Palmeiras x Grêmio', comp:'Final da Copa do Brasil · jogo único no Mané Garrincha', tv:'Globo, SporTV e Prime Video', tag:'Futebol', link:'https://ingressos.bardamassa.com.br/palmeiras-x-gremio-final-copa-do-brasil__4240', cta:'Garantir minha mesa', note:'Mesa garantida a partir das 13h, com chegada até 15h45. Neste domingo a casa fica aberta até meia-noite.'},
     // Ter 08/12 (feriado)
     {d:'2026-12-08', t:'17h', dur:115, title:'Aston Villa x PSG', comp:'Champions League · 6ª rodada · e mais Bayern x Slavia Praha, Manchester United x Leipzig e Roma x Sporting', tag:'Futebol'},
     {d:'2026-12-08', t:'21h30', label:'À noite · horário a confirmar', dur:150, title:'NBA Cup: semifinais', comp:'Dias 8 e 9/12', tv:'Prime Video', tag:'NBA'},
@@ -797,6 +797,9 @@ footer a:hover{color:var(--fg)}
     // Dom 13/12
     {d:'2026-12-13', t:'15h', label:'15h e 18h05', dur:330, title:'Domingo de NFL', comp:'Semana 14 da temporada regular', tv:'Game Pass e DAZN', tag:'NFL'},
     {d:'2026-12-13', t:'16h', dur:115, title:'Crystal Palace x Manchester United', comp:'Premier League', tag:'Futebol'},
+    // ===== Eventos da casa (ingressos.bardamassa.com.br) =====
+    {d:'2026-12-12', t:'12h', label:'12h às 18h', dur:360, own:true, cat:'music', title:'1ª Churrascada da Massa', comp:'Churrasco americano defumado do Texas, com Texas American Barbecue · shows de Dannier Cooper (country) e Pagode do Rei', pill:'Evento da casa', status:'Ingressos à venda', link:'https://ingressos.bardamassa.com.br/1a-churrascada-da-massa__4242', cta:'Comprar ingresso', note:'Open food completo e open bar com Chopp Brahma, cerveja, água, refrigerante e suco. Ingressos limitados.'},
+    // Réveillon (31/12) fora do site: em avaliação, não divulgar até confirmar.
     // Qua 16/12
     {d:'2026-12-16', t:'13h', dur:130, title:'Final da Copa Intercontinental', comp:'PSG x vencedor da Copa Challenger · Doha', tv:'Globo e CazéTV', tag:'Futebol'}
   ];
@@ -810,7 +813,9 @@ footer a:hover{color:var(--fg)}
   // Programação musical da semana (sobrepõe a regra fixa acima na data indicada)
   var MUSIC_DATES = {};
   // Horário do samba na feijoada de sábado, quando definido
-  var SAMBA_AT = {};
+  var SAMBA_AT = {}
+  // Sábados sem feijoada (evento da casa no almoço)
+  var NO_FEIJOADA = {'2026-12-12':true};
   var CLOSE = {0:'22h',1:'0h',2:'0h',3:'0h',4:'1h',5:'1h',6:'1h'};
   // Happy hour: a partir de 03/11/2026, todos os dias das 16h30 às 19h30, exceto feriados e dias de jogo do Galo
   var HAPPY_FROM = '2026-11-03';
@@ -930,14 +935,14 @@ footer a:hover{color:var(--fg)}
     SPORTS.forEach(function(x){
       if (x.d < from || x.d > to) return;
       var s = toMins(x.t);
-      if (s !== null && !fitsHours(x.d, s, s + (x.dur || GAME_MINUTES))) return;
-      list.push({d:x.d, kind:'sport', cat:'sport', tier:'sport', fin:isFinal(x.comp), title:x.title, comp:x.comp, tv:x.tv, tag:x.tag, link:x.link, cta:x.cta, note:x.note, pill:x.pill,
+      if (s !== null && !x.own && !fitsHours(x.d, s, s + (x.dur || GAME_MINUTES))) return;
+      list.push({d:x.d, kind: x.cat === 'music' ? 'event' : 'sport', cat: x.cat || 'sport', tier: x.cat === 'music' ? 'house' : 'sport', soon:x.soon, status:x.status, fin:isFinal(x.comp), title:x.title, comp:x.comp, tv:x.tv, tag:x.tag, link:x.link, cta:x.cta, note:x.note, pill:x.pill,
         t: x.label || x.t, start: s === null ? 1250 : s, end: s === null ? 1440 : s + (x.dur || GAME_MINUTES), hasTime: s !== null});
     });
     for (var cur = from; cur <= to; cur = addDays(cur,1)){
       var w = dow(cur);
       if (w === 1 && !galoDays[cur]) list.push({d:cur, kind:'sport', cat:'sport', tier:'sport', title:'Segunda de EAFC27', comp:'EA Sports FC 27 no telão, toda segunda à noite', tag:'EAFC', pill:'Toda segunda', note:'Toda segunda à noite tem EAFC27 no maior telão de LED indoor da América Latina.', t:'À noite', start:19*60+30, end:23*60+30, hasTime:true});
-      if (w === 6) list.push({d:cur, kind:'feijoada', cat:'music', tier:'house', title:'Feijoada com samba', when: SAMBA_AT[cur] ? 'Samba a partir das '+SAMBA_AT[cur] : 'No almoço', sambaAt:SAMBA_AT[cur], start:12*60, end:17*60});
+      if (w === 6 && !NO_FEIJOADA[cur]) list.push({d:cur, kind:'feijoada', cat:'music', tier:'house', title:'Feijoada com samba', when: SAMBA_AT[cur] ? 'Samba a partir das '+SAMBA_AT[cur] : 'No almoço', sambaAt:SAMBA_AT[cur], start:12*60, end:17*60});
       var m = MUSIC_DATES[cur] || MUSIC[w];
       if (m && !galoDays[cur]) list.push({d:cur, kind:'music', cat:'music', tier:'house', title:m.title, when:m.when, desc:m.desc, start:m.start, end:m.end});
     }
@@ -979,7 +984,8 @@ footer a:hover{color:var(--fg)}
   function statusOf(e, now){
     if (e.live) return {cls:'live', txt:'Ao vivo agora'};
     if (e.kind === 'galo') return e.g.ticket ? {cls:'on', txt:'Ingressos à venda'} : {cls:'', txt:'Reservas em breve'};
-    if (e.link) return {cls:'on', txt:'Reservas abertas'};
+    if (e.soon) return {cls:'', txt:'Reservas em breve'};
+    if (e.link) return {cls:'on', txt:e.status || 'Reservas abertas'};
     var gw = inGaloWindow(e.d, e.start);
     if (gw) return gw.ticket ? {cls:'on', txt:'Ingressos à venda'} : {cls:'', txt:'Reservas em breve'};
     if (gw === false) return {cls:'on', txt:'Dia de Galo'};
@@ -991,6 +997,7 @@ footer a:hover{color:var(--fg)}
         ? '<a class="go" href="'+esc(e.g.ticket)+'" target="_blank" rel="noopener">Comprar ingresso <span aria-hidden="true">→</span></a>'
         : '<span class="go off">'+esc(e.g.saleLabel || 'Reservas em breve')+'</span>';
     }
+    if (e.soon) return '<span class="go off">Reservas em breve</span>';
     var gw2 = e.link ? null : inGaloWindow(e.d, e.start);
     if (gw2) return gw2.ticket ? '<a class="go" href="'+esc(gw2.ticket)+'" target="_blank" rel="noopener">Garanta seu ingresso <span aria-hidden="true">→</span></a>' : '<span class="go off">Reservas em breve</span>';
     if (gw2 === false) return '<span class="go off">Chegue cedo e garanta seu lugar</span>';
@@ -1009,6 +1016,7 @@ footer a:hover{color:var(--fg)}
     var pill = '';
     if (e.kind === 'galo') pill = e.fin ? 'Decisão' : e.big ? 'Jogo grande do Galo' : 'Jogo do Galo';
     else if (e.kind === 'sport') pill = e.fin ? 'Final' : (e.pill || '');
+    else if (e.kind === 'event') pill = e.pill || 'Evento da casa';
     else if (e.kind === 'feijoada') pill = 'Almoço de sábado';
     else pill = 'Programação da casa';
     var flag = isNext && !e.live ? '<span class="flag">Próximo jogo</span>' : '';
@@ -1025,7 +1033,7 @@ footer a:hover{color:var(--fg)}
       +   (e.comp ? '<p class="comp">'+esc(e.comp)+'</p>' : '')
       +   (meta ? '<p class="meta">'+meta+'</p>' : '')
       +   (e.kind === 'galo' && e.g.note ? '<p class="meta"><strong>'+esc(e.g.note)+'</strong></p>' : '')
-      +   (e.kind === 'sport' && e.note ? '<p class="meta">'+esc(e.note)+'</p>' : '')
+      +   ((e.kind === 'sport' || e.kind === 'event') && e.note ? '<p class="meta">'+esc(e.note)+'</p>' : '')
       +   (e.kind === 'feijoada' ? '<p class="meta">'+(e.sambaAt ? 'Roda de samba a partir das '+e.sambaAt+', com buffet liberado e a feijoada da casa.' : 'Todo sábado tem roda de samba no almoço, com buffet liberado e a feijoada da casa.')+'</p>' : '')
       +   (e.kind === 'music' ? '<p class="meta">'+esc(e.desc || 'Som ao vivo, chopp gelado e cozinha aberta até o fechamento.')+'</p>' : '')
       +   (e.kind === 'galo' && e.g.music !== false ? '<p class="music">'+esc(e.g.musicText || 'Música ao vivo antes ou depois do jogo')+'</p>' : '')
