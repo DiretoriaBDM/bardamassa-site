@@ -418,6 +418,18 @@ footer a:hover{color:var(--fg)}
 .eventband p{max-width:56ch;font-size:clamp(16px,1.4vw,19px);line-height:1.5;color:#f2f2f2;margin:0 0 24px}
 .eventband .eyebrow{color:var(--gold)}
 .eventband .btn{background:var(--gold);border-color:var(--gold);color:#0F0F11}
+/* Setores com foto */
+.sector-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:0 0 28px}
+.sector{background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;min-width:0}
+.sector img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}
+.sector .sb{padding:14px 16px 18px}
+.sector h3{font-family:var(--display);font-weight:800;font-size:22px;text-transform:uppercase;margin:0 0 6px}
+.sector p{margin:0;color:var(--muted);font-size:14px;line-height:1.45}
+.sector.cam{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+@media (max-width:1060px){.sector-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:620px){.sector-grid{grid-template-columns:1fr 1fr}.sector h3{font-size:17px}.sector .sb{padding:12px 12px 14px}}
+.dish{padding-top:0}
+.dish-img{width:calc(100% + 40px);max-width:none;height:auto;margin:0 -20px 6px;aspect-ratio:3/2;object-fit:cover;display:block}
 </style>
 
 <header class="top">
@@ -570,17 +582,12 @@ footer a:hover{color:var(--fg)}
       <p class="eyebrow">Ingressos por pessoa</p>
       <h2>Setores em dia de jogo</h2>
       <p class="intro"><strong class="hl">Aqui tem jogo na tela e a Massa reunida!</strong> Em dia de jogo, a entrada é por ingresso. Escolha o setor, <a class="tl" href="https://ingressos.bardamassa.com.br" target="_blank" rel="noopener">garanta seu lugar</a> e chegue com a camisa.</p>
-      <div class="sectors">
-        <table>
-          <thead><tr><th>Setor</th><th>Como é</th></tr></thead>
-          <tbody>
-            <tr><td class="sname">Esplanada</td><td>Ao ar livre, com telão externo de cerca de 12 m². Pets são bem-vindos.</td></tr>
-            <tr><td class="sname">Geral</td><td>No meio da torcida, com 14 TVs ao redor.</td></tr>
-            <tr><td class="sname">Tribuna</td><td>De frente para o telão principal de 150 m².</td></tr>
-            <tr><td class="sname">Arquibancada</td><td>Degraus de estádio com vista privilegiada do telão de 150 m².</td></tr>
-            <tr class="row-cam"><td class="sname">Camarote</td><td>No alto, com vista exclusiva do telão de 150 m² e 4 TVs só para o Camarote.</td></tr>
-          </tbody>
-        </table>
+      <div class="sector-grid">
+        <article class="sector"><img src="foto-setor-esplanada.jpg" alt="Esplanada, área externa com telão" width="900" height="600" loading="lazy" decoding="async"><div class="sb"><h3>Esplanada</h3><p>Ao ar livre, com telão externo de cerca de 12 m². Pets são bem-vindos.</p></div></article>
+        <article class="sector"><img src="foto-setor-geral.jpg" alt="Setor Geral com mesas e TVs" width="900" height="600" loading="lazy" decoding="async"><div class="sb"><h3>Geral</h3><p>No meio da torcida, com 14 TVs ao redor e as camisas do Galo nas paredes.</p></div></article>
+        <article class="sector"><img src="foto-setor-tribuna.jpg" alt="Tribuna de frente para o telão de LED" width="900" height="600" loading="lazy" decoding="async"><div class="sb"><h3>Tribuna</h3><p>De frente para o telão principal de 150 m².</p></div></article>
+        <article class="sector"><img src="foto-setor-arquibancada.jpg" alt="Arquibancada com vista para o telão" width="900" height="600" loading="lazy" decoding="async"><div class="sb"><h3>Arquibancada</h3><p>Degraus de estádio com vista privilegiada do telão de 150 m².</p></div></article>
+        <article class="sector cam"><img src="foto-setor-camarote.jpg" alt="Brinde com Chopp Brahma" width="900" height="600" loading="lazy" decoding="async"><div class="sb"><h3>Camarote</h3><p>No alto, com vista exclusiva do telão de 150 m² e 4 TVs só para o Camarote.</p></div></article>
       </div>
       <div class="notes">
         <p><strong>O que está incluído</strong>Cada jogo tem o seu formato: em alguns, o ingresso inclui Open Food, e o Camarote pode ter Open Bar. Tudo o que vem no seu ingresso aparece no card do jogo e na página de compra.</p>
@@ -626,10 +633,10 @@ footer a:hover{color:var(--fg)}
         <figure><img src="foto-sobremesa.jpg" alt="Sobremesa com calda de chocolate" width="1200" height="800" loading="lazy" decoding="async"><figcaption>Sobremesas</figcaption></figure>
       </div>
       <div class="menu-grid">
-        <div class="dish"><span class="when">Segunda a sexta · 11h30 às 15h</span><h3>Almoço executivo</h3><p>Buffet liberado para o almoço do dia a dia, perto do trabalho e com jogo na tela.</p></div>
-        <div class="dish sat"><span class="when">Sábado · almoço</span><h3>Feijoada com samba</h3><p>Buffet liberado com feijoada, frios, queijos, massas e proteínas. O gol chega no compasso do pandeiro.</p></div>
-        <div class="dish"><span class="when">Domingo · almoço</span><h3>Buffet premium</h3><p>O almoço de domingo para vir com a família, antes ou depois do jogo.</p></div>
-        <div class="dish hh"><span class="when">Todos os dias · 16h30 às 19h30</span><h3>Happy hour</h3><p>A resenha também tem lugar. Chopp Brahma em dobro e vinho em taça a R$ 19,90. Não vale em feriados nem em dia de jogo do Galo.</p></div>
+        <div class="dish"><img class="dish-img" src="foto-almoco-executivo.jpg" alt="Buffet do almoço executivo" width="900" height="600" loading="lazy" decoding="async"><span class="when">Segunda a sexta · 11h30 às 15h</span><h3>Almoço executivo</h3><p>Buffet liberado para o almoço do dia a dia, perto do trabalho e com jogo na tela.</p></div>
+        <div class="dish sat"><img class="dish-img" src="foto-feijoada.jpg" alt="Buffet de sábado" width="900" height="600" loading="lazy" decoding="async"><span class="when">Sábado · almoço</span><h3>Feijoada com samba</h3><p>Buffet liberado com feijoada, frios, queijos, massas e proteínas. O gol chega no compasso do pandeiro.</p></div>
+        <div class="dish"><img class="dish-img" src="foto-buffet-premium.jpg" alt="Pratos do buffet premium de domingo" width="900" height="600" loading="lazy" decoding="async"><span class="when">Domingo · almoço</span><h3>Buffet premium</h3><p>O almoço de domingo para vir com a família, antes ou depois do jogo.</p></div>
+        <div class="dish hh"><img class="dish-img" src="foto-happy-hour.jpg" alt="Brinde com Chopp Brahma no happy hour" width="900" height="600" loading="lazy" decoding="async"><span class="when">Todos os dias · 16h30 às 19h30</span><h3>Happy hour</h3><p>A resenha também tem lugar. Chopp Brahma em dobro e vinho em taça a R$ 19,90. Não vale em feriados nem em dia de jogo do Galo.</p></div>
       </div>
       <div class="actions">
         <div class="action primary">
