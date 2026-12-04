@@ -441,7 +441,7 @@ footer a:hover{color:var(--fg)}
 .hcard .hsub{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
 .hcard .btn{align-self:flex-start;margin-top:auto}
 .hcard{background:var(--panel);border:2px solid var(--gold);display:flex;flex-direction:column;min-width:0}
-.hcard .himg{position:relative;aspect-ratio:16/9;background:#0F0F11;overflow:hidden}
+.hcard .himg{position:relative;aspect-ratio:8/3;background:#0F0F11;overflow:hidden}
 .hcard .himg img{width:100%;height:100%;object-fit:cover;display:block}
 .hcard .hdate{position:absolute;left:10px;top:10px;background:var(--gold);color:#0F0F11;font-family:var(--display);font-weight:900;line-height:1;padding:8px 10px;text-align:center;text-transform:uppercase}
 .hcard .hdate b{display:block;font-size:26px}.hcard .hdate small{font-size:12px;letter-spacing:.06em}
@@ -1054,8 +1054,8 @@ footer a:hover{color:var(--fg)}
         : '<span class="go off">Reservas em breve</span>';
       return '<article class="hcard">'
         + '<div class="himg">'+(ev.imagem ? '<img src="'+esc(ev.imagem)+'" alt="" loading="lazy">' : '')
-        +   '<div class="hdate"><b>'+dt.getUTCDate()+'</b><small>'+MO[dt.getUTCMonth()]+'</small></div></div>'
-        + '<div class="hb"><span class="hwhen">'+esc(WD[dt.getUTCDay()]+' · '+twWhen(ev))+relTag(a.d, now)+'</span>'
+        +   '</div>'
+        + '<div class="hb"><span class="hwhen">'+esc(WD[dt.getUTCDay()]+', '+dt.getUTCDate()+' '+MO[dt.getUTCMonth()]+' · '+twWhen(ev))+relTag(a.d, now)+'</span>'
         +   crests(ev.titulo)
         +   '<h4>'+vs(ev.titulo.split('|')[0].trim())+'</h4>'
         +   (ev.titulo.indexOf('|') > -1 ? '<span class="hsub">'+esc(ev.titulo.split('|').slice(1).join(' ').trim())+'</span>' : '')
