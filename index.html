@@ -34,9 +34,9 @@
   --accent:#EE951B;
   --ok:#4cc46a;
   --wait:#f2c94c;
-  --red:#e0483c;
+  --live:#EE951B;
   --c-futebol:#36b860;
-  --c-f1:#f0473a;
+  --c-f1:#a98be6;
   --c-ufc:#e8559f;
   --c-tenis:#cfe24a;
   --c-nba:#f5922e;
@@ -58,7 +58,7 @@
 :root:not([data-bdm="dark"]){
   --bg:#FFFFFF;--panel:#F3F3F3;--line:#DEDEDE;--line-strong:#a8a8ae;--fg:#0F0F11;--muted:#5a5a61;
   --brass:#8a6527;--brass-soft:rgba(182,136,56,.20);--brass-wash:rgba(182,136,56,.10);--accent:#a65c00;
-  --ok:#1f8f3d;--wait:#c99a06;--red:#b3261e;--c-futebol:#1d8a42;--c-f1:#c62a1d;--c-ufc:#b52276;--c-tenis:#6f7f0c;--c-nba:#c2600c;--c-nfl:#8a5328;--c-musica:#8f6a12;--c-samba:#9a7600;--sport:#5f5f66;--sport-bg:#e9e9eb;--ink:#FFFFFF;--header:rgba(255,255,255,.94);
+  --ok:#1f8f3d;--wait:#c99a06;--live:#a65c00;--c-futebol:#1d8a42;--c-f1:#6a3fb0;--c-ufc:#b52276;--c-tenis:#6f7f0c;--c-nba:#c2600c;--c-nfl:#8a5328;--c-musica:#8f6a12;--c-samba:#9a7600;--sport:#5f5f66;--sport-bg:#e9e9eb;--ink:#FFFFFF;--header:rgba(255,255,255,.94);
   color-scheme:light;
 }
 *{box-sizing:border-box}
@@ -119,7 +119,7 @@ h1{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size
 .nextgame .v{font-family:var(--display);font-weight:800;font-size:24px;text-transform:uppercase;line-height:1.05}
 .nextgame .w{color:var(--muted);font-size:15px}
 .nextgame:hover .v{color:var(--brass)}
-.nextgame.live .k::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-right:7px;vertical-align:1px;animation:pulse 1.4s ease-in-out infinite}
+.nextgame.live .k::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--live);margin-right:7px;vertical-align:1px;animation:pulse 1.4s ease-in-out infinite}
 .ctas{display:flex;flex-wrap:wrap;gap:12px}
 .scoreboard{border:2px solid var(--fg);padding:22px 22px 18px;background:var(--bg)}
 .scoreboard .big{font-family:var(--display);font-weight:900;font-size:clamp(72px,10vw,112px);line-height:.9}
@@ -159,7 +159,7 @@ h3{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size
 .bg-crest img{height:72%;width:auto}
 .bg-when{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
 .bg-when .cd{background:var(--gold);color:#0F0F11;padding:2px 7px}
-.bg-when .cd.live{background:var(--red);color:#fff}
+.bg-when .cd.live{background:var(--live);color:#fff}
 .bg-card h3{font-size:clamp(30px,4vw,46px);line-height:.95;margin:6px 0 6px;color:var(--ink)}
 .bg-card h3 .x{opacity:.55;font-size:.65em;vertical-align:.12em}
 .bg-comp{margin:0;font-weight:700}
@@ -208,7 +208,7 @@ h3{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size
 .cover .status{position:absolute;bottom:12px;left:12px;z-index:2;max-width:calc(100% - 24px);white-space:nowrap;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:5px 9px;background:var(--bg);color:var(--fg);display:inline-flex;align-items:center;gap:6px}
 .cover .status::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--wait);flex:none}
 .cover .status.on::before{background:var(--ok);box-shadow:0 0 0 3px rgba(76,196,106,.25)}
-.cover .status.live{background:var(--red);color:#fff}
+.cover .status.live{background:var(--live);color:#fff}
 .cover .status.live::before{background:#fff;box-shadow:none;animation:pulse 1.4s ease-in-out infinite}
 .ev .cap{display:flex;flex-direction:column;gap:6px}
 .ev .cap .wd{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.85;font-variant-numeric:tabular-nums}
@@ -437,7 +437,7 @@ footer a:hover{color:var(--fg)}
         <p class="lede">Sports bar em Lourdes com <a href="#estrutura">telão de 150 m²</a>, <a href="#jogos">arquibancada e camarote</a> e cozinha aberta todos os dias. Atleticano aqui está em casa. Quem vem com a gente também.</p>
         <a class="nextgame" id="nextgame" href="#agenda" hidden><span class="k" id="ngLabel">Próximo jogo do Galo</span><span class="v" id="ngTitle"></span><span class="w" id="ngWhen"></span></a>
         <div class="ctas">
-          <a class="btn solid" href="https://ingressos.bardamassa.com.br" target="_blank" rel="noopener">Comprar ingresso de jogo</a>
+          <a class="btn solid" id="heroTicket" href="https://ingressos.bardamassa.com.br" target="_blank" rel="noopener">Comprar ingresso de jogo</a>
           <a class="btn ghost" href="https://reserva.tagme.com.br/bar-da-massa" target="_blank" rel="noopener">Reservar mesa</a>
           <a class="btn ghost" href="https://drive.google.com/file/d/1d1tRxNUCuK8FwVqaCAh4X11Ql6h6nFe5/view?usp=sharing" target="_blank" rel="noopener">Ver cardápio</a>
         </div>
@@ -585,7 +585,7 @@ footer a:hover{color:var(--fg)}
         <div class="dish"><span class="when">Segunda a sexta · 11h30 às 15h</span><h3>Almoço executivo</h3><p>Buffet liberado para o almoço do dia a dia, perto do trabalho e com jogo na tela.</p></div>
         <div class="dish sat"><span class="when">Sábado · almoço</span><h3>Feijoada com samba</h3><p>Buffet liberado com feijoada, frios, queijos, massas e proteínas. O gol chega no compasso do pandeiro.</p></div>
         <div class="dish"><span class="when">Domingo · almoço</span><h3>Buffet premium</h3><p>O almoço de domingo para vir com a família, antes ou depois do jogo.</p></div>
-        <div class="dish hh"><span class="when">Todos os dias · 16h30 às 19h30 · a partir de 03/11</span><h3>Happy hour</h3><p>A resenha também tem lugar. Chopp Brahma em dobro e vinho em taça a R$ 19,90. Não vale em feriados nem em dia de jogo do Galo.</p></div>
+        <div class="dish hh"><span class="when">Todos os dias · 16h30 às 19h30</span><h3>Happy hour</h3><p>A resenha também tem lugar. Chopp Brahma em dobro e vinho em taça a R$ 19,90. Não vale em feriados nem em dia de jogo do Galo.</p></div>
       </div>
       <div class="actions">
         <div class="action primary">
@@ -691,100 +691,53 @@ footer a:hover{color:var(--fg)}
   // Jogos do Galo. t = horário de Brasília ou null (a confirmar). link = link do jogo no Ticketwork (sem link: Reservas em breve).
   // saleFrom = abertura das vendas ('AAAA-MM-DD HH:MM'); antes disso o jogo fica como Reservas em breve. note = aviso do jogo (ex.: sem Open Food).
   var GALO = [
-    {d:'2026-11-14', t:'18h30', home:'Mirassol', away:'Galo', comp:'Brasileirão · 35ª rodada', venue:'Maião, Mirassol (SP)', tv:'Prime Video', link:'https://ingressos.bardamassa.com.br/mirassol-x-galo__4207', saleFrom:'2026-11-12 13:13', saleLabel:'Vendas abrem quinta, 12/11, às 13h13', note:'Ingressos a partir de R$ 9,92 por pessoa, com consumo à parte. Sua mesa garantida das 15h30 às 18h15.', music:false},
-    {d:'2026-11-21', t:'19h30', home:'Galo', away:'Boca Juniors', comp:'Final da Copa Sul-Americana', venue:'Barranquilla, Colômbia', tv:'SBT, ESPN, Paramount+ e Disney+', note:'A maior noite do ano na casa do Galo: Open Food das 18h às 22h e sua mesa garantida a partir das 16h30.'},
-    {d:'2026-11-25', t:'20h', home:'Galo', away:'Corinthians', comp:'Brasileirão · 36ª rodada', venue:'Arena MRV', tv:'Premiere'},
-    {d:'2026-11-29', t:'19h30', home:'Galo', away:'Vasco', comp:'Brasileirão · 37ª rodada', venue:'Arena MRV', tv:'SporTV e Premiere'},
-    {d:'2026-12-02', t:'21h30', home:'Bahia', away:'Galo', comp:'Brasileirão · 38ª rodada', venue:'Arena Fonte Nova'}
+    // Temporada 2026 encerrada em 02/12 (Bahia x Galo). Os jogos de 2027 entram aqui quando a tabela sair.
   ];
 
   // Outras programações esportivas. label = horário exibido quando há mais de um; dur = duração em minutos.
   var SPORTS = [
-    // Eventos especiais com reserva própria no Ticketwork (link + cta)
-    {d:'2026-11-10', t:'19h30', dur:120, title:'Sessão Cinema: Lutar, Lutar, Lutar', comp:'Documentário do Galo no telão de 150 m²', tag:'Futebol', pill:'Entrada gratuita', link:'https://ingressos.bardamassa.com.br/sessao-cinema-documentario-lutar-lutar-lutar__4205', cta:'Reservar mesa grátis', note:'Entrada gratuita: é só reservar a mesa. E o happy hour vai até 21h30, com Chopp Brahma em dobro.'},
-
-
-    // ===== Semana 15 a 22/11 (chat PROGRAMAÇÃO ESPORTIVA, 13/11) =====
-    // Dom 15/11 (feriado)
-    {d:'2026-11-15', t:'11h30', dur:210, title:'Patriots x Lions', comp:'NFL em Munique', tv:'Game Pass e DAZN', tag:'NFL'},
-    {d:'2026-11-15', t:'14h', dur:240, title:'ATP Finals', comp:'Fase de grupos · Turim', tv:'ESPN e Disney+', tag:'Tênis'},
-    {d:'2026-11-15', t:'15h', label:'15h e 18h25', dur:330, title:'Domingo de NFL', comp:'Rodada das 15h e 49ers x Cowboys', tv:'Game Pass e DAZN', tag:'NFL'},
-    {d:'2026-11-15', t:'16h45', dur:115, title:'Espanha x Inglaterra', comp:'Liga das Nações · e mais Bélgica x Itália e França x Turquia', tv:'ESPN e Disney+', tag:'Futebol'},
-    // Seg 16/11
-    {d:'2026-11-16', t:'14h', dur:240, title:'ATP Finals', comp:'Fase de grupos · Turim', tv:'ESPN e Disney+', tag:'Tênis'},
-    {d:'2026-11-16', t:'16h45', dur:115, title:'Alemanha x Holanda', comp:'Liga das Nações', tv:'SporTV e Disney+', tag:'Futebol'},
-    // Ter 17/11
-    {d:'2026-11-17', t:'14h', dur:240, title:'ATP Finals', comp:'Fase de grupos · Turim', tv:'ESPN e Disney+', tag:'Tênis'},
-    {d:'2026-11-17', t:'16h45', dur:115, title:'País de Gales x Portugal', comp:'Liga das Nações', tv:'ESPN 4 e Disney+', tag:'Futebol'},
-    {d:'2026-11-17', t:'20h30', dur:115, title:'Uruguai x República Dominicana', comp:'Amistoso internacional', tv:'ESPN e Disney+', tag:'Futebol'},
-    // Qua 18/11
-    {d:'2026-11-18', t:'14h', dur:240, title:'ATP Finals', comp:'Fase de grupos · Turim', tv:'ESPN e Disney+', tag:'Tênis'},
-    {d:'2026-11-18', t:'19h30', label:'19h30 às 21h30', dur:230, title:'Quarta de Brasileirão', comp:'35ª rodada: Cruzeiro x Palmeiras, Flamengo x Athletico-PR, Corinthians x Botafogo, Grêmio x Bahia e Coritiba x Santos', tv:'Premiere', tag:'Futebol'},
-    // Qui 19/11
-    {d:'2026-11-19', t:'14h', dur:240, title:'ATP Finals', comp:'Fase de grupos · Turim', tv:'ESPN e Disney+', tag:'Tênis'},
-    {d:'2026-11-19', t:'19h30', label:'19h30 e 21h30', dur:230, title:'Quinta de Brasileirão', comp:'35ª rodada: São Paulo x Fluminense, Vasco x Internacional e Vitória x Bragantino', tv:'Premiere', tag:'Futebol'},
-    {d:'2026-11-19', t:'21h30', dur:60, title:'GP de Las Vegas: Treino Livre 1', comp:'Fórmula 1', tv:'Globoplay e F1 TV', tag:'F1'},
-    {d:'2026-11-19', t:'22h15', dur:210, title:'Colts x Texans', comp:'NFL · Thursday Night Football', tv:'Game Pass e DAZN', tag:'NFL'},
-    // Sex 20/11 (feriado)
-    {d:'2026-11-20', t:'14h', dur:240, title:'ATP Finals', comp:'Último dia da fase de grupos · Turim', tv:'ESPN e Disney+', tag:'Tênis'},
-    {d:'2026-11-20', t:'21h30', dur:150, title:'Raptors x Pistons', comp:'NBA Cup', tv:'Prime Video', tag:'NBA'},
-    {d:'2026-11-20', t:'21h30', dur:60, title:'GP de Las Vegas: Treino Livre 3', comp:'Fórmula 1', tv:'Globoplay e F1 TV', tag:'F1'},
-    // Sáb 21/11 (dia da final)
-    {d:'2026-11-21', t:'14h30', dur:115, title:'Newcastle x Arsenal', comp:'Premier League · horário a confirmar', tv:'ESPN e Disney+', tag:'Futebol'},
-    {d:'2026-11-21', t:'15h', dur:180, title:'UFC Qatar: Procházka x Stirling', comp:'Card principal', tv:'Paramount+', tag:'UFC'},
-    {d:'2026-11-21', t:'16h30', dur:115, title:'Palmeiras x Flamengo', comp:'Brasileirão · 36ª rodada', tv:'Globo e Premiere', tag:'Futebol'},
-    {d:'2026-11-21', t:'16h30', dur:150, title:'ATP Finals: semifinal', comp:'Turim', tv:'ESPN e Disney+', tag:'Tênis'},
-    // Dom 22/11
-    {d:'2026-11-22', t:'13h30', dur:115, title:'Liverpool x Manchester United', comp:'Premier League', tv:'ESPN e Disney+', tag:'Futebol'},
-    {d:'2026-11-22', t:'14h', dur:180, title:'Final do ATP Finals', comp:'Final de simples · Turim', tv:'ESPN e Disney+', tag:'Tênis'},
-    {d:'2026-11-22', t:'15h', dur:330, title:'Domingo de NFL', comp:'Rodada das 15h', tv:'Game Pass e DAZN', tag:'NFL'},
-    {d:'2026-11-22', t:'16h', label:'16h, 18h30 e 19h30', dur:320, title:'Domingo de Brasileirão', comp:'36ª rodada: Fluminense x Mirassol, Bragantino x Vasco e Athletico-PR x Remo', tv:'Premiere', tag:'Futebol'},
-    {d:'2026-11-22', t:'17h', dur:115, title:'Getafe x Atlético de Madrid', comp:'LaLiga', tag:'Futebol'},
-
-    {d:'2026-11-24', t:'14h45', label:'14h45 e 17h', dur:255, title:'Champions League', comp:'5ª rodada da fase de liga', tag:'Futebol'},
-    {d:'2026-11-25', t:'14h45', label:'14h45 e 17h', dur:255, title:'Champions League', comp:'5ª rodada da fase de liga', tag:'Futebol'},
-    {d:'2026-11-28', t:'17h', title:'Palmeiras x Estudiantes', comp:'Final da Libertadores · Montevidéu', tag:'Futebol'},
-    {d:'2026-11-29', t:'13h', dur:120, title:'GP do Catar', comp:'Fórmula 1 · Lusail', tag:'F1'},
-    {d:'2026-12-06', t:null, title:'Palmeiras x Grêmio', comp:'Final da Copa do Brasil · Brasília', tag:'Futebol'},
-
-    // Tênis
-    {d:'2026-11-27', t:null, title:'Copa Davis: semifinal', comp:'Final 8 · Bolonha', tag:'Tênis'},
-    {d:'2026-11-28', t:null, title:'Copa Davis: semifinal', comp:'Final 8 · Bolonha', tag:'Tênis'},
-    {d:'2026-11-29', t:null, title:'Final da Copa Davis', comp:'Final 8 · Bolonha', tag:'Tênis'},
-
-    // NBA (NBA Cup: fase de grupos às sextas, mais 24 e 25/11; primeiros jogos por volta das 21h30)
-    {d:'2026-11-13', t:'21h30', label:'A partir das 21h30', dur:150, title:'NBA Cup', comp:'Fase de grupos', tag:'NBA'},
-    {d:'2026-11-24', t:'21h30', label:'A partir das 21h30', dur:150, title:'NBA Cup', comp:'Fase de grupos', tag:'NBA'},
-    {d:'2026-11-25', t:'21h30', label:'A partir das 21h30', dur:150, title:'NBA Cup', comp:'Fase de grupos', tag:'NBA'},
-    {d:'2026-11-27', t:'21h30', label:'A partir das 21h30', dur:150, title:'NBA Cup', comp:'Fase de grupos, última rodada', tag:'NBA'},
-    {d:'2026-12-04', t:'21h30', label:'A partir das 21h30', dur:150, title:'NBA Cup', comp:'Quartas de final', tag:'NBA'},
-    {d:'2026-12-05', t:'21h30', label:'A partir das 21h30', dur:150, title:'NBA Cup', comp:'Quartas de final', tag:'NBA'},
-    {d:'2026-12-08', t:'21h30', label:'A partir das 21h30', dur:150, title:'NBA Cup', comp:'Semifinal', tag:'NBA'},
-    {d:'2026-12-09', t:'21h30', label:'A partir das 21h30', dur:150, title:'NBA Cup', comp:'Semifinal', tag:'NBA'},
-    {d:'2026-12-11', t:null, title:'Final da NBA Cup', comp:'Indianápolis', tag:'NBA'},
-
-    // NFL (horários de Brasília)
-    {d:'2026-11-26', t:'15h', label:'15h, 18h30 e 22h20', dur:600, title:'Thanksgiving da NFL', comp:'Lions x Bears, Cowboys x Eagles e Bills x Chiefs', tag:'NFL'},
-    {d:'2026-11-27', t:'17h', dur:210, title:'Steelers x Broncos', comp:'Black Friday · Prime Video', tag:'NFL'},
-    {d:'2026-11-29', t:'15h', label:'15h e 18h', dur:330, title:'Domingo de NFL', comp:'Semana 13 da temporada regular', tag:'NFL'},
-    {d:'2026-12-06', t:'15h', label:'15h e 18h', dur:330, title:'Domingo de NFL', comp:'Semana 14 da temporada regular', tag:'NFL'}
+    // ===== 04 a 17/12 (montada em 04/12 pelas regras do doc 09 - PROGRAMAÇÃO ESPORTIVA) =====
+    // Fora do horário (menos de 75% na janela): F1 Abu Dhabi (classificação sáb 5 e corrida dom 6 de manhã), Chelsea x Liverpool (sáb 5, 9h30), UFC 335 Oliveira x Lopes (sáb 12, card principal de madrugada), Sunday e Monday Night da NFL.
+    // Sex 04/12
+    {d:'2026-12-04', t:'21h30', label:'À noite · horário a confirmar', dur:150, title:'NBA Cup: quartas de final', comp:'Hawks x 76ers e Mavericks x Spurs', tv:'Prime Video', tag:'NBA'},
+    // Sáb 05/12
+    {d:'2026-12-05', t:'17h', dur:115, title:'Brentford x Manchester City', comp:'Premier League', tag:'Futebol'},
+    {d:'2026-12-05', t:'21h30', label:'À noite · horário a confirmar', dur:150, title:'NBA Cup: quartas de final', comp:'Pistons x Celtics e Trail Blazers x Grizzlies', tv:'Prime Video', tag:'NBA'},
+    // Dom 06/12
+    {d:'2026-12-06', t:'13h30', dur:115, title:'Tottenham x Arsenal', comp:'Premier League · clássico do norte de Londres', tag:'Futebol'},
+    {d:'2026-12-06', t:'15h', label:'15h e 18h05', dur:330, title:'Domingo de NFL', comp:'Semana 13 da temporada regular', tv:'Game Pass e DAZN', tag:'NFL'},
+    {d:'2026-12-06', t:'16h', dur:130, title:'Grêmio x Palmeiras', comp:'Final da Copa do Brasil · jogo único no Mané Garrincha', tv:'Globo, SporTV e Prime Video', tag:'Futebol'},
+    // Ter 08/12 (feriado)
+    {d:'2026-12-08', t:'17h', dur:115, title:'Aston Villa x PSG', comp:'Champions League · 6ª rodada · e mais Bayern x Slavia Praha, Manchester United x Leipzig e Roma x Sporting', tag:'Futebol'},
+    {d:'2026-12-08', t:'21h30', label:'À noite · horário a confirmar', dur:150, title:'NBA Cup: semifinais', comp:'Dias 8 e 9/12', tv:'Prime Video', tag:'NBA'},
+    // Qua 09/12
+    {d:'2026-12-09', t:'14h', dur:130, title:'Palmeiras x Toluca', comp:'Copa Intercontinental · Dérbi das Américas · Doha', tv:'Globo e CazéTV', tag:'Futebol'},
+    {d:'2026-12-09', t:'17h', dur:115, title:'Borussia Dortmund x Inter', comp:'Champions League · 6ª rodada · e mais LASK x Fenerbahçe', tag:'Futebol'},
+    // Qui 10/12
+    {d:'2026-12-10', t:'22h15', dur:210, title:'Patriots x Vikings', comp:'NFL · Thursday Night Football', tv:'Prime Video', tag:'NFL'},
+    // Sex 11/12
+    {d:'2026-12-11', t:null, title:'Final da NBA Cup', comp:'Indianápolis', tv:'Prime Video', tag:'NBA'},
+    // Sáb 12/12
+    {d:'2026-12-12', t:'12h', dur:115, title:'Liverpool x Leeds', comp:'Premier League', tag:'Futebol'},
+    {d:'2026-12-12', t:'14h', dur:130, title:'Copa Challenger', comp:'Copa Intercontinental · vencedor de Palmeiras x Toluca contra o Mamelodi Sundowns · Doha', tv:'Globo e CazéTV', tag:'Futebol'},
+    {d:'2026-12-12', t:'14h30', dur:115, title:'Manchester City x Chelsea', comp:'Premier League', tag:'Futebol'},
+    // Dom 13/12
+    {d:'2026-12-13', t:'15h', label:'15h e 18h05', dur:330, title:'Domingo de NFL', comp:'Semana 14 da temporada regular', tv:'Game Pass e DAZN', tag:'NFL'},
+    {d:'2026-12-13', t:'16h', dur:115, title:'Crystal Palace x Manchester United', comp:'Premier League', tag:'Futebol'},
+    // Qua 16/12
+    {d:'2026-12-16', t:'13h', dur:130, title:'Final da Copa Intercontinental', comp:'PSG x vencedor da Copa Challenger · Doha', tv:'Globo e CazéTV', tag:'Futebol'}
   ];
 
   // Programação fixa da casa por dia da semana (0 = domingo)
   var LUNCH = {1:'Buffet executivo',2:'Buffet executivo',3:'Buffet executivo',4:'Buffet executivo',5:'Buffet executivo',6:'Feijoada com samba',0:'Buffet premium'};
   var MUSIC = {
-    4:{title:'Música ao vivo', when:'À noite', start:20*60, end:24*60},
     5:{title:'Música ao vivo', when:'À noite', start:20*60, end:24*60},
-    0:{title:'Música no jantar', when:'À noite', start:18*60, end:22*60}
+    6:{title:'Música ao vivo', when:'À noite', start:20*60, end:24*60}
   };
   // Programação musical da semana (sobrepõe a regra fixa acima na data indicada)
-  var MUSIC_DATES = {
-    '2026-11-11':{title:'Pagode', when:'A partir das 19h', start:19*60, end:24*60, desc:'Pagode ao vivo para virar a quarta em fim de semana.'},
-    '2026-11-12':{title:'Sertanejo', when:'A partir das 19h', start:19*60, end:24*60, desc:'Sertanejo ao vivo, chopp gelado e a turma toda reunida.'},
-    '2026-11-13':{title:'Música ao vivo', when:'A partir das 19h', start:19*60, end:24*60, desc:'Sexta com som ao vivo, chopp gelado e cozinha aberta até tarde.'}
-  };
+  var MUSIC_DATES = {};
   // Horário do samba na feijoada de sábado, quando definido
-  var SAMBA_AT = {'2026-11-14':'13h'};
+  var SAMBA_AT = {};
   var CLOSE = {0:'22h',1:'0h',2:'0h',3:'0h',4:'1h',5:'1h',6:'1h'};
   // Happy hour: a partir de 03/11/2026, todos os dias das 16h30 às 19h30, exceto feriados e dias de jogo do Galo
   var HAPPY_FROM = '2026-11-03';
@@ -793,7 +746,7 @@ footer a:hover{color:var(--fg)}
   ['2026-11-02','2026-11-15','2026-11-20','2026-12-08','2026-12-25','2027-01-01','2027-03-26','2027-04-21','2027-05-01','2027-05-27','2027-08-15','2027-09-07','2027-10-12','2027-11-02','2027-11-15','2027-11-20','2027-12-08','2027-12-25'].forEach(function(d){ HOLIDAYS[d] = true; });
   var HAPPY = {0:['16h30 às 19h30',990,1170],1:['16h30 às 19h30',990,1170],2:['16h30 às 19h30',990,1170],3:['16h30 às 19h30',990,1170],4:['16h30 às 19h30',990,1170],5:['16h30 às 19h30',990,1170],6:['16h30 às 19h30',990,1170]};
   // Happy hour com horário especial em datas específicas: [rótulo, início, fim, texto]
-  var HAPPY_EXTRA = {'2026-11-10':['16h30 às 21h30',990,1290,'Estendido para a Sessão Cinema: Chopp Brahma em dobro e vinho em taça a R$ 19,90']};
+  var HAPPY_EXTRA = {};
   var CLOSE_MINS = {0:1320,1:1440,2:1440,3:1440,4:1500,5:1500,6:1500};
   var GAME_MINUTES = 150;
   /* ================================================================= */
@@ -910,6 +863,7 @@ footer a:hover{color:var(--fg)}
     });
     for (var cur = from; cur <= to; cur = addDays(cur,1)){
       var w = dow(cur);
+      if (w === 1 && !galoDays[cur]) list.push({d:cur, kind:'sport', cat:'sport', tier:'sport', title:'Segunda de EAFC27', comp:'EA Sports FC 27 no telão, toda segunda à noite', tag:'EAFC', pill:'Toda segunda', note:'Toda segunda à noite tem EAFC27 no maior telão de LED indoor da América Latina.', t:'À noite', start:19*60+30, end:23*60+30, hasTime:true});
       if (w === 6) list.push({d:cur, kind:'feijoada', cat:'music', tier:'house', title:'Feijoada com samba', when: SAMBA_AT[cur] ? 'Samba a partir das '+SAMBA_AT[cur] : 'No almoço', sambaAt:SAMBA_AT[cur], start:12*60, end:17*60});
       var m = MUSIC_DATES[cur] || MUSIC[w];
       if (m && !galoDays[cur]) list.push({d:cur, kind:'music', cat:'music', tier:'house', title:m.title, when:m.when, desc:m.desc, start:m.start, end:m.end});
@@ -1019,7 +973,18 @@ footer a:hover{color:var(--fg)}
   function renderBig(now, ev){
     var sec = document.getElementById('destaques');
     var list = ev.filter(function(e){ return e.kind === 'galo' && daysUntil(e.d, now) <= BIG_DAYS; }).slice(0, 4);
-    if (!list.length){ sec.hidden = true; return; }
+    if (!list.length){
+      var hasFuture = GALO.some(function(g){ return g.d >= now.date; });
+      if (hasFuture){ sec.hidden = true; return; }
+      var ht = document.getElementById('heroTicket'); if (ht) ht.hidden = true;
+      document.getElementById('bigTitle').textContent = 'O Galo volta em 2027';
+      document.getElementById('bigList').innerHTML = '<article class="bg-card">'
+        + '<div class="bg-crest"><img src="'+GALO_CREST+'" alt="Escudo do Galo"></div>'
+        + '<div><div class="bg-when"><span>Temporada 2027</span></div><h3>A tabela vem aí</h3>'
+        + '<p class="bg-comp">Assim que os jogos de 2027 forem confirmados, eles aparecem aqui primeiro, com ingressos e mesas para viver cada partida no maior telão de LED indoor da América Latina.</p></div>'
+        + '<div class="bg-cta"><a class="go" href="https://www.instagram.com/bardamassaoficial" target="_blank" rel="noopener">Siga no Instagram <span aria-hidden="true">→</span></a><small>Saiba primeiro quando abrir a venda</small></div></article>';
+      sec.hidden = false; return;
+    }
     document.getElementById('bigTitle').textContent = list.length === 1 ? 'Próximo jogo do Galo' : 'Próximos jogos do Galo';
     document.getElementById('bigList').innerHTML = list.map(function(e){
       var g = e.g, dt = parse(e.d), n = daysUntil(e.d, now);
@@ -1186,7 +1151,7 @@ footer a:hover{color:var(--fg)}
     var el = document.getElementById('status'), txt = document.getElementById('statusText');
     var h = close[opDay], label = h === 24 ? '0h' : h === 25 ? '1h' : h+'h';
     el.classList.toggle('open', open);
-    txt.textContent = open ? 'Aberto agora · fecha à' + (h >= 24 ? '' : 's') + ' ' + label : 'Fechado agora · abre às 11h30';
+    txt.textContent = open ? 'Aberto agora · fecha à' + (h >= 24 ? '' : 's') + ' ' + label : 'Abertos em breve · a partir das 11h30';
     document.querySelectorAll('#hours div').forEach(function(n){ n.classList.toggle('today', +n.dataset.d === day); });
   }
 

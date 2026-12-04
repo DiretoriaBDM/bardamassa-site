@@ -23,6 +23,8 @@ Site publicado em **https://bardamassa.com.br** pelo GitHub Pages, a partir da b
 | Jogos do Galo (data, horário, adversário, canal, link do ingresso, abertura de vendas, avisos) | array `GALO`. Campos: `link` (Ticketwork), `saleFrom` ('AAAA-MM-DD HH:MM', antes disso aparece "Reservas em breve"), `saleLabel`, `note`, `music:false` (sem atração), `musicText` |
 | Outras transmissões e eventos especiais | array `SPORTS`. Campos: `d`, `t`, `dur` (minutos), `label`, `title`, `comp`, `tv`, `tag` (Futebol, NBA, NFL, Tênis, F1, UFC...). Evento com reserva própria: `link`, `cta`, `note`, `pill` |
 | Música fixa da semana | `MUSIC` (por dia da semana) |
+| Segunda de EAFC27 (fixa, toda segunda à noite) | função `collect`, linha com `w === 1` |
+| Card de entressafra do Galo ("O Galo volta em 2027") | aparece sozinho quando `GALO` não tem jogo futuro; função `renderBig` |
 | Música de uma data específica | `MUSIC_DATES` (sobrepõe a regra fixa) e `SAMBA_AT` (horário do samba na feijoada) |
 | Happy hour | `HAPPY` (regra) e `HAPPY_EXTRA` (datas especiais) |
 | Feriados | `HOLIDAYS` |
