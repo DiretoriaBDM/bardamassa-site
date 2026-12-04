@@ -1,13 +1,13 @@
 <!doctype html><html lang="pt-BR"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <title>Bar da Massa | O maior sports bar da América Latina, em Lourdes (BH)</title>
-<meta name="description" content="Sports bar do Galo em Lourdes, BH: telão de LED de 150 m², arquibancada, camarote e Open Food em dia de jogo. Happy hour todo dia, música ao vivo e cozinha aberta. Garanta sua mesa!">
+<meta name="description" content="Sports bar do Galo em Lourdes, BH: telão de LED de 150 m², arquibancada, camarote e todos os jogos do Galo no telão. Happy hour todo dia, música ao vivo e cozinha aberta. Garanta sua mesa!">
 <link rel="canonical" href="https://bardamassa.com.br/">
 <meta name="theme-color" content="#111111">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Bar da Massa">
 <meta property="og:title" content="Bar da Massa | O maior sports bar da América Latina, em Lourdes (BH)">
-<meta property="og:description" content="Sports bar do Galo em Lourdes, BH: telão de LED de 150 m², arquibancada, camarote e Open Food em dia de jogo. Happy hour todo dia, música ao vivo e cozinha aberta. Garanta sua mesa!">
+<meta property="og:description" content="Sports bar do Galo em Lourdes, BH: telão de LED de 150 m², arquibancada, camarote e todos os jogos do Galo no telão. Happy hour todo dia, música ao vivo e cozinha aberta. Garanta sua mesa!">
 <meta property="og:url" content="https://bardamassa.com.br/">
 <meta property="og:image" content="https://bardamassa.com.br/og.png">
 <meta property="og:image:width" content="1200">
@@ -394,6 +394,30 @@ footer .wrap{padding-block:32px 40px;display:flex;flex-wrap:wrap;gap:16px 28px;a
 footer a{text-decoration:none}
 @media (max-width:760px){footer .wrap{padding-bottom:96px}}
 footer a:hover{color:var(--fg)}
+/* Fotos da casa */
+.photos{padding:0 0 clamp(36px,5vw,64px)}
+.mosaic{display:grid;gap:10px;grid-template-columns:2fr 1fr 1fr;grid-auto-rows:clamp(240px,34vw,460px)}
+.mosaic figure{position:relative;margin:0;overflow:hidden;background:var(--panel)}
+.mosaic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
+.mosaic figure:hover img{transform:scale(1.03)}
+.mosaic figure:has(figcaption)::after{content:"";position:absolute;inset:auto 0 0 0;height:55%;background:linear-gradient(to top,rgba(0,0,0,.75),transparent);pointer-events:none}
+.mosaic figcaption{z-index:1}
+.mosaic figcaption{position:absolute;left:12px;bottom:12px;right:12px;font-family:var(--display);font-weight:800;text-transform:uppercase;letter-spacing:.02em;font-size:clamp(15px,1.6vw,20px);line-height:1.1;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.7)}
+.mosaic figcaption small{display:block;font-family:var(--body);font-weight:500;text-transform:none;letter-spacing:0;font-size:13px;opacity:.9;margin-top:4px}
+.mosaic.two{grid-template-columns:1fr 1fr;grid-auto-rows:clamp(220px,28vw,380px);margin:0 0 28px}
+.mosaic.food{grid-template-columns:repeat(4,1fr);grid-auto-rows:clamp(200px,22vw,320px);margin:0 0 28px}
+@media (max-width:760px){.mosaic{grid-template-columns:1fr 1fr;grid-auto-rows:220px}.mosaic>figure:first-child{grid-column:1/-1}.mosaic.two{grid-template-columns:1fr}.mosaic.two>figure:first-child{grid-column:auto}.mosaic.food{grid-template-columns:1fr 1fr}.mosaic.food>figure:first-child{grid-column:auto}}
+@media (prefers-reduced-motion:reduce){.mosaic img{transition:none}}
+.eventband{position:relative;overflow:hidden;color:#fff;background:#0F0F11}
+.eventband>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85}
+.eventband::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(15,15,17,.94) 0,rgba(15,15,17,.8) 45%,rgba(15,15,17,.2) 100%)}
+.eventband .wrap{z-index:2}
+@media (max-width:760px){.eventband::before{background:rgba(15,15,17,.78)}}
+.eventband .wrap{position:relative;padding-top:clamp(56px,8vw,110px);padding-bottom:clamp(56px,8vw,110px)}
+.eventband h2{color:#fff;max-width:18ch}
+.eventband p{max-width:56ch;font-size:clamp(16px,1.4vw,19px);line-height:1.5;color:#f2f2f2;margin:0 0 24px}
+.eventband .eyebrow{color:var(--gold)}
+.eventband .btn{background:var(--gold);border-color:var(--gold);color:#0F0F11}
 </style>
 
 <header class="top">
@@ -404,7 +428,7 @@ footer a:hover{color:var(--fg)}
       <a href="#agenda">Agenda</a>
       <a href="#jogos">Dias de jogo</a>
       <a href="#estrutura">A casa</a>
-      <a href="#cardapio">Comer e beber</a>
+      <a href="#cardapio">Comer e beber</a><a href="#eventos">Eventos</a>
       <a href="#duvidas">Dúvidas</a>
       <a href="#visite">Como chegar</a>
     </nav>
@@ -434,7 +458,7 @@ footer a:hover{color:var(--fg)}
         <p class="claim"><span>O maior telão de LED indoor da América Latina</span></p>
         <h1 class="hero-logo"><span class="logo logo-hero" aria-hidden="true"><svg class="lg-p" viewBox="20 794 2960 1495" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path fill-rule="nonzero" fill="#000" d="M 513.11 1222.58 L 513.11 1178.96 L 687.60 1178.96 C 702.14 1178.96 709.41 1186.24 709.41 1200.77 C 709.41 1215.32 702.14 1222.58 687.60 1222.58 Z M 513.11 968.11 L 687.60 968.11 C 702.14 968.11 709.41 975.39 709.41 989.92 C 709.41 1004.46 702.14 1011.73 687.60 1011.73 L 513.11 1011.73 Z M 891.18 1226.23 C 891.18 1165.87 872.27 1122.25 833.74 1095.35 C 872.27 1068.45 891.18 1024.82 891.18 964.48 C 891.18 854.69 828.65 800.89 702.14 800.89 L 331.35 800.89 L 331.35 1389.81 L 702.14 1389.81 C 828.65 1389.81 891.18 1336.01 891.18 1226.23 "/><path fill-rule="nonzero" fill="#000" d="M 1053.26 1029.91 L 1080.89 1157.15 L 1025.63 1157.15 Z M 975.46 1389.81 L 1005.27 1251.67 L 1101.25 1251.67 L 1131.05 1389.81 L 1227.75 1389.81 L 1102.70 800.89 L 1003.82 800.89 L 878.76 1389.81 Z M 975.46 1389.81 "/><path fill-rule="nonzero" fill="#000" d="M 1338.96 895.40 L 1439.29 895.40 C 1484.37 895.40 1498.91 932.49 1498.91 971.02 C 1498.91 1010.29 1484.37 1048.08 1439.29 1048.08 L 1338.96 1048.08 Z M 1434.94 1195.68 L 1494.55 1389.81 L 1593.43 1389.81 L 1514.91 1178.24 C 1508.37 1160.78 1501.09 1147.69 1492.37 1136.79 C 1559.99 1118.62 1593.43 1063.37 1593.43 971.02 C 1593.43 856.87 1542.53 800.89 1439.29 800.89 L 1244.44 800.89 L 1244.44 1389.81 L 1338.96 1389.81 L 1338.96 1142.60 L 1374.58 1142.60 C 1410.21 1142.60 1423.30 1157.87 1434.94 1195.68 "/><path fill-rule="nonzero" fill="#000" d="M 1961.26 968.11 L 2047.06 968.11 C 2102.32 968.11 2157.57 1002.29 2157.57 1094.62 C 2157.57 1179.69 2102.32 1222.58 2047.06 1222.58 L 1961.26 1222.58 Z M 2339.34 1094.62 C 2339.34 880.87 2208.47 800.89 2047.06 800.89 L 1779.50 800.89 L 1779.50 1389.81 L 2047.06 1389.81 C 2208.47 1389.81 2339.34 1301.11 2339.34 1094.62 "/><path fill-rule="nonzero" fill="#000" d="M 2494.15 1029.91 L 2521.78 1157.15 L 2466.52 1157.15 Z M 2446.16 1251.67 L 2542.14 1251.67 L 2571.95 1389.81 L 2668.64 1389.81 L 2543.59 800.89 L 2444.71 800.89 L 2319.66 1389.81 L 2416.35 1389.81 Z M 2446.16 1251.67 "/><path fill-rule="nonzero" fill="#000" d="M 528.86 1859.55 L 408.16 1467.23 L 26.90 1467.23 L 26.90 2282.04 L 278.39 2282.04 L 278.39 1887.72 L 399.10 2282.04 L 657.62 2282.04 L 778.34 1887.72 L 778.34 2282.04 L 1029.82 2282.04 L 1029.82 1467.23 L 648.57 1467.23 Z M 528.86 1859.55 "/><path fill-rule="nonzero" fill="#000" d="M 1256.08 1960.14 L 1294.30 1784.10 L 1332.52 1960.14 Z M 1225.89 1467.23 L 1052.87 2282.04 L 1186.67 2282.04 L 1227.91 2090.91 L 1360.70 2090.91 L 1401.94 2282.04 L 1535.72 2282.04 L 1362.71 1467.23 Z M 1225.89 1467.23 "/><path fill-rule="nonzero" fill="#000" d="M 1761.02 1598.01 C 1821.37 1598.01 1870.67 1635.23 1870.67 1715.70 L 2001.43 1715.70 C 2001.43 1568.84 1928.00 1467.23 1764.03 1467.23 C 1604.10 1467.23 1518.58 1564.81 1518.58 1701.61 C 1518.58 1937.00 1870.67 1921.92 1870.67 2060.74 C 1870.67 2121.09 1819.36 2151.27 1759.01 2151.27 C 1698.65 2151.27 1649.36 2114.05 1649.36 2033.57 L 1518.58 2033.57 C 1518.58 2180.44 1592.02 2282.04 1755.98 2282.04 C 1915.93 2282.04 2001.43 2184.46 2001.43 2047.66 C 2001.43 1799.19 1649.36 1828.37 1649.36 1688.53 C 1649.36 1628.18 1700.67 1598.01 1761.02 1598.01 "/><path fill-rule="nonzero" fill="#000" d="M 2155.31 1688.53 C 2155.31 1628.18 2206.61 1598.01 2266.96 1598.01 C 2327.32 1598.01 2376.61 1635.23 2376.61 1715.70 L 2507.38 1715.70 C 2507.38 1568.84 2433.94 1467.23 2269.98 1467.23 C 2110.04 1467.23 2024.53 1564.81 2024.53 1701.61 C 2024.53 1937.00 2376.61 1921.92 2376.61 2060.74 C 2376.61 2121.09 2325.31 2151.27 2264.96 2151.27 C 2204.59 2151.27 2155.31 2114.05 2155.31 2033.57 L 2024.53 2033.57 C 2024.53 2180.44 2097.96 2282.04 2261.92 2282.04 C 2421.88 2282.04 2507.38 2184.46 2507.38 2047.66 C 2507.38 1799.19 2155.31 1828.37 2155.31 1688.53 "/><path fill-rule="nonzero" fill="#000" d="M 2693.44 1960.14 L 2731.66 1784.10 L 2769.89 1960.14 Z M 2800.07 1467.23 L 2663.26 1467.23 L 2490.24 2282.04 L 2624.03 2282.04 L 2665.28 2090.91 L 2798.06 2090.91 L 2839.30 2282.04 L 2973.08 2282.04 Z M 2800.07 1467.23 "/></svg><svg class="lg-b" viewBox="26 756 2948 1488" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path fill-rule="nonzero" fill="rgb(94.89%, 94.89%, 94.89%)" d="M 517.04 1182.38 L 517.04 1138.93 L 690.83 1138.93 C 705.32 1138.93 712.56 1146.18 712.56 1160.66 C 712.56 1175.14 705.32 1182.38 690.83 1182.38 Z M 517.04 928.92 L 690.83 928.92 C 705.32 928.92 712.56 936.17 712.56 950.65 C 712.56 965.13 705.32 972.37 690.83 972.37 L 517.04 972.37 Z M 893.61 1186.01 C 893.61 1125.90 874.77 1082.45 836.39 1055.66 C 874.77 1028.87 893.61 985.41 893.61 925.30 C 893.61 815.96 831.32 762.37 705.32 762.37 L 336.00 762.37 L 336.00 1348.94 L 705.32 1348.94 C 831.32 1348.94 893.61 1295.36 893.61 1186.01 "/><path fill-rule="nonzero" fill="rgb(94.89%, 94.89%, 94.89%)" d="M 1055.04 990.48 L 1082.56 1117.21 L 1027.51 1117.21 Z M 977.55 1348.94 L 1007.24 1211.35 L 1102.83 1211.35 L 1132.52 1348.94 L 1228.83 1348.94 L 1104.28 762.37 L 1005.79 762.37 L 881.24 1348.94 Z M 977.55 1348.94 "/><path fill-rule="nonzero" fill="rgb(94.89%, 94.89%, 94.89%)" d="M 1339.60 856.50 L 1439.53 856.50 C 1484.43 856.50 1498.92 893.44 1498.92 931.82 C 1498.92 970.93 1484.43 1008.58 1439.53 1008.58 L 1339.60 1008.58 Z M 1435.19 1155.59 L 1494.57 1348.94 L 1593.06 1348.94 L 1514.85 1138.21 C 1508.33 1120.83 1501.08 1107.79 1492.40 1096.93 C 1559.75 1078.83 1593.06 1023.80 1593.06 931.82 C 1593.06 818.12 1542.36 762.37 1439.53 762.37 L 1245.46 762.37 L 1245.46 1348.94 L 1339.60 1348.94 L 1339.60 1102.72 L 1375.08 1102.72 C 1410.57 1102.72 1423.61 1117.93 1435.19 1155.59 "/><path fill-rule="nonzero" fill="rgb(94.89%, 94.89%, 94.89%)" d="M 1959.43 928.92 L 2044.88 928.92 C 2099.92 928.92 2154.95 962.96 2154.95 1054.92 C 2154.95 1139.66 2099.92 1182.38 2044.88 1182.38 L 1959.43 1182.38 Z M 2336.00 1054.92 C 2336.00 842.03 2205.65 762.37 2044.88 762.37 L 1778.39 762.37 L 1778.39 1348.94 L 2044.88 1348.94 C 2205.65 1348.94 2336.00 1260.60 2336.00 1054.92 "/><path fill-rule="nonzero" fill="rgb(94.89%, 94.89%, 94.89%)" d="M 2490.19 990.48 L 2517.71 1117.21 L 2462.67 1117.21 Z M 2442.39 1211.35 L 2537.99 1211.35 L 2567.68 1348.94 L 2663.99 1348.94 L 2539.44 762.37 L 2440.94 762.37 L 2316.39 1348.94 L 2412.70 1348.94 Z M 2442.39 1211.35 "/><path fill-rule="nonzero" fill="rgb(94.89%, 94.89%, 94.89%)" d="M 532.73 1816.81 L 412.50 1426.06 L 32.77 1426.06 L 32.77 2237.62 L 283.25 2237.62 L 283.25 1844.87 L 403.49 2237.62 L 660.98 2237.62 L 781.21 1844.87 L 781.21 2237.62 L 1031.69 2237.62 L 1031.69 1426.06 L 651.96 1426.06 Z M 532.73 1816.81 "/><path fill-rule="nonzero" fill="rgb(94.89%, 94.89%, 94.89%)" d="M 1257.05 1917.00 L 1295.12 1741.67 L 1333.19 1917.00 Z M 1226.98 1426.06 L 1054.66 2237.62 L 1187.92 2237.62 L 1229 2047.25 L 1361.25 2047.25 L 1402.33 2237.62 L 1535.58 2237.62 L 1363.25 1426.06 Z M 1226.98 1426.06 "/><path fill-rule="nonzero" fill="rgb(94.89%, 94.89%, 94.89%)" d="M 1759.98 1556.32 C 1820.09 1556.32 1869.19 1593.38 1869.19 1673.53 L 1999.44 1673.53 C 1999.44 1527.26 1926.30 1426.06 1762.98 1426.06 C 1603.68 1426.06 1518.51 1523.25 1518.51 1659.51 C 1518.51 1893.96 1869.19 1878.93 1869.19 2017.20 C 1869.19 2077.31 1818.09 2107.37 1757.98 2107.37 C 1697.86 2107.37 1648.77 2070.30 1648.77 1990.14 L 1518.51 1990.14 C 1518.51 2136.43 1591.65 2237.62 1754.96 2237.62 C 1914.28 2237.62 1999.44 2140.43 1999.44 2004.17 C 1999.44 1756.69 1648.77 1785.75 1648.77 1646.48 C 1648.77 1586.37 1699.87 1556.32 1759.98 1556.32 "/><path fill-rule="nonzero" fill="rgb(94.89%, 94.89%, 94.89%)" d="M 2152.70 1646.48 C 2152.70 1586.37 2203.80 1556.32 2263.91 1556.32 C 2324.02 1556.32 2373.12 1593.38 2373.12 1673.53 L 2503.37 1673.53 C 2503.37 1527.26 2430.23 1426.06 2266.91 1426.06 C 2107.61 1426.06 2022.44 1523.25 2022.44 1659.51 C 2022.44 1893.96 2373.12 1878.93 2373.12 2017.20 C 2373.12 2077.31 2322.02 2107.37 2261.91 2107.37 C 2201.78 2107.37 2152.70 2070.30 2152.70 1990.14 L 2022.44 1990.14 C 2022.44 2136.43 2095.58 2237.62 2258.89 2237.62 C 2418.21 2237.62 2503.37 2140.43 2503.37 2004.17 C 2503.37 1756.69 2152.70 1785.75 2152.70 1646.48 "/><path fill-rule="nonzero" fill="rgb(94.89%, 94.89%, 94.89%)" d="M 2688.69 1917.00 L 2726.76 1741.67 L 2764.83 1917.00 Z M 2794.89 1426.06 L 2658.62 1426.06 L 2486.30 2237.62 L 2619.56 2237.62 L 2660.64 2047.25 L 2792.89 2047.25 L 2833.97 2237.62 L 2967.22 2237.62 Z M 2794.89 1426.06 "/></svg></span><span class="sr">Bar da Massa</span></h1>
         <p class="tagline">Todo jogo é em casa</p>
-        <p class="lede">Sports bar em Lourdes com <a href="#estrutura">telão de 150 m²</a>, <a href="#jogos">arquibancada e camarote</a> e cozinha aberta todos os dias. Atleticano aqui está em casa. Quem vem com a gente também.</p>
+        <p class="lede">O maior sports bar da América Latina, em Lourdes: <a href="#estrutura">telão de LED de 150 m²</a>, <a href="#jogos">arquibancada e camarote</a>, Chopp Brahma gelado e cozinha aberta todos os dias. Atleticano aqui está em casa. Quem vem com a gente também.</p>
         <a class="nextgame" id="nextgame" href="#agenda" hidden><span class="k" id="ngLabel">Próximo jogo do Galo</span><span class="v" id="ngTitle"></span><span class="w" id="ngWhen"></span></a>
         <div class="ctas">
           <a class="btn solid" id="heroTicket" href="https://ingressos.bardamassa.com.br" target="_blank" rel="noopener">Comprar ingresso de jogo</a>
@@ -447,12 +471,22 @@ footer a:hover{color:var(--fg)}
         <div class="cap">Telão interno de LED</div>
         <dl>
           <div><dt>18</dt><dd>TVs 4K pelo salão</dd></div>
-          <div><dt>12 m²</dt><dd>Telão externo na esplanada</dd></div>
+          <div><dt>12 m²</dt><dd>Telão externo na Esplanada</dd></div>
           <div><dt>4</dt><dd>Transmissões ao mesmo tempo</dd></div>
           <div><dt>350</dt><dd>Lugares na casa</dd></div>
           <div><dt>7/7</dt><dd>Aberto todos os dias</dd></div>
         </dl>
       </aside>
+    </div>
+  </section>
+
+  <section class="photos" aria-label="Fotos da casa">
+    <div class="wrap">
+      <div class="mosaic">
+        <figure><img src="foto-arquibancada.jpg" alt="Arquibancada de frente para o telão de LED de 150 m²" width="1200" height="800" decoding="async"><figcaption>O maior telão de LED indoor da América Latina<small>150 m² de jogo, com até 4 transmissões ao mesmo tempo</small></figcaption></figure>
+        <figure><img src="foto-telao.jpg" alt="Salão com o telão de LED e a torcida" width="1000" height="1500" loading="lazy" decoding="async"><figcaption>Todo jogo é em casa<small>350 lugares e 18 TVs 4K</small></figcaption></figure>
+        <figure><img src="foto-chopp.jpg" alt="Chopp Brahma no copo do Bar da Massa" width="1200" height="1800" loading="lazy" decoding="async"><figcaption>Chopp Brahma gelado<small>Em dobro no happy hour, todo dia</small></figcaption></figure>
+      </div>
     </div>
   </section>
 
@@ -470,7 +504,7 @@ footer a:hover{color:var(--fg)}
     <div class="wrap">
       <p class="eyebrow">Tudo o que rola na casa</p>
       <h2>Hoje e na semana</h2>
-      <p class="intro">Almoço, jogos e música, dia a dia. Novidades também saem no nosso <a class="tl" href="https://www.instagram.com/bardamassaoficial" target="_blank" rel="noopener">Instagram</a>.</p>
+      <p class="intro">Todo dia tem um motivo para vir: almoço, jogo no telão, happy hour e música ao vivo. Novidades também saem no nosso <a class="tl" href="https://www.instagram.com/bardamassaoficial" target="_blank" rel="noopener">Instagram</a>.</p>
       <div class="viewbar">
         <div class="seg" role="group" aria-label="Período">
           <button type="button" id="v-today" data-v="today" aria-pressed="true">Hoje</button>
@@ -496,7 +530,7 @@ footer a:hover{color:var(--fg)}
     <div class="wrap">
       <p class="eyebrow">Agenda da casa</p>
       <h2>Próximos eventos</h2>
-      <p class="intro">Todos os jogos do Galo passam aqui, no telão, junto com os grandes eventos do esporte e a música da casa.</p>
+      <p class="intro">Todos os jogos do Galo passam aqui, junto com as grandes decisões do esporte e a música da casa. Escolha o seu e garanta a mesa.</p>
       <div class="filterbox">
         <div class="frow"><span class="flabel">Tipo</span>
           <div class="seg" role="group" aria-label="Filtrar por tipo" id="filters">
@@ -538,20 +572,20 @@ footer a:hover{color:var(--fg)}
       <p class="intro"><strong class="hl">Aqui tem jogo na tela e a Massa reunida!</strong> Em dia de jogo, a entrada é por ingresso. Escolha o setor, <a class="tl" href="https://ingressos.bardamassa.com.br" target="_blank" rel="noopener">garanta seu lugar</a> e chegue com a camisa.</p>
       <div class="sectors">
         <table>
-          <thead><tr><th>Setor</th><th>O que você vê</th><th>Inclui nos jogos Open Food</th></tr></thead>
+          <thead><tr><th>Setor</th><th>Como é</th></tr></thead>
           <tbody>
-            <tr><td class="sname">Esplanada</td><td>Telão externo de cerca de 12 m². Ao ar livre, e pets são bem-vindos.</td><td><span class="inc">Open Food</span></td></tr>
-            <tr><td class="sname">Geral</td><td>14 TVs, no meio da torcida.</td><td><span class="inc">Open Food</span></td></tr>
-            <tr><td class="sname">Tribuna</td><td>Telão principal de 150 m² e 1 TV.</td><td><span class="inc">Open Food</span></td></tr>
-            <tr><td class="sname">Arquibancada</td><td>Vista privilegiada do telão principal de 150 m².</td><td><span class="inc">Open Food</span></td></tr>
-            <tr class="row-cam"><td class="sname">Camarote</td><td>Vista exclusiva do telão principal de 150 m² e mais 4 TVs.</td><td><span class="inc">Open Bar e Open Food</span></td></tr>
+            <tr><td class="sname">Esplanada</td><td>Ao ar livre, com telão externo de cerca de 12 m². Pets são bem-vindos.</td></tr>
+            <tr><td class="sname">Geral</td><td>No meio da torcida, com 14 TVs ao redor.</td></tr>
+            <tr><td class="sname">Tribuna</td><td>De frente para o telão principal de 150 m².</td></tr>
+            <tr><td class="sname">Arquibancada</td><td>Degraus de estádio com vista privilegiada do telão de 150 m².</td></tr>
+            <tr class="row-cam"><td class="sname">Camarote</td><td>No alto, com vista exclusiva do telão de 150 m² e 4 TVs só para o Camarote.</td></tr>
           </tbody>
         </table>
       </div>
       <div class="notes">
-        <p><strong>Open Food</strong>Nos jogos Open Food, a comida da casa sai à vontade no seu setor. Confira no card de cada jogo tudo o que está incluído.</p>
+        <p><strong>O que está incluído</strong>Cada jogo tem o seu formato: em alguns, o ingresso inclui Open Food, e o Camarote pode ter Open Bar. Tudo o que vem no seu ingresso aparece no card do jogo e na página de compra.</p>
         <p><strong>Couvert</strong>Cobrado em dias de jogo, eventos especiais e noites com música ao vivo.</p>
-        <p><strong>Valores para crianças</strong>Até 4 anos: isento. De 5 a 9 anos: 50% do valor. A partir de 10 anos: valor integral.</p>
+        <p><strong>Valores para crianças</strong>Até 3 anos: isento. De 4 a 9 anos: 50% do valor. A partir de 10 anos: valor integral.</p>
         <p><strong>Grupos e eventos fechados</strong>Aniversário, confraternização ou evento da empresa: <a class="tl" href="https://wa.me/5531983309415?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20eventos%20e%20reservas%20no%20Bar%20da%20Massa." target="_blank" rel="noopener">fale com o nosso comercial no WhatsApp</a>.</p>
         <p><strong>Reservas</strong>Fora de dia de jogo, <a class="tl" href="https://reserva.tagme.com.br/bar-da-massa" target="_blank" rel="noopener">reserve sua mesa na Tagme</a>. Em dia de jogo, vale o <a class="tl" href="https://ingressos.bardamassa.com.br" target="_blank" rel="noopener">ingresso do setor</a>.</p>
       </div>
@@ -562,13 +596,17 @@ footer a:hover{color:var(--fg)}
     <div class="wrap">
       <p class="eyebrow">A casa</p>
       <h2>O maior sports bar da América Latina</h2>
-      <p class="intro">No endereço que foi sede do Galo em Lourdes, a Massa ganhou uma casa para ver jogo junto: telas para todo lado, som de estádio, cozinha aberta e espaço para a família inteira.</p>
+      <p class="intro">No endereço que foi sede do Galo em Lourdes, a Massa ganhou uma casa para ver jogo junto: telas para todo lado, som de estádio, cozinha aberta e espaço para a família inteira. São 350 lugares e mais de 1.000 m² para viver cada jogo como se estivesse no estádio.</p>
+      <div class="mosaic two">
+        <figure><img src="foto-geral.jpg" alt="Setor Geral com camisas do Galo e TVs" width="1200" height="800" loading="lazy" decoding="async"><figcaption>Geral<small>No meio da torcida, com TVs para todo lado</small></figcaption></figure>
+        <figure><img src="foto-esplanada.jpg" alt="Esplanada, a área externa do Bar da Massa" width="1200" height="800" loading="lazy" decoding="async"><figcaption>Esplanada<small>Ao ar livre, com telão externo e pets bem-vindos</small></figcaption></figure>
+      </div>
       <div class="grid-feat">
         <div class="feat wide"><div class="n">150<small> m²</small></div><h3>Telão interno</h3><p>Exibe um, dois ou quatro jogos ao mesmo tempo, quando a rodada pede.</p></div>
         <div class="feat"><div class="n">18</div><h3>TVs 4K</h3><p>Distribuídas pelo salão, para ninguém perder um lance.</p></div>
-        <div class="feat"><div class="n">12<small> m²</small></div><h3>Telão externo</h3><p>Na esplanada, para ver o jogo ao ar livre.</p></div>
+        <div class="feat"><div class="n">12<small> m²</small></div><h3>Telão externo</h3><p>Na Esplanada, para ver o jogo ao ar livre.</p></div>
         <div class="feat"><h3>Arquibancada</h3><p>Degraus de estádio com vista privilegiada do telão principal. <a class="tl" href="#jogos">Ver setores</a></p></div>
-        <div class="feat"><h3>Camarote</h3><p>Vista exclusiva do telão principal, 4 TVs e Open Bar em dia de jogo. <a class="tl" href="https://ingressos.bardamassa.com.br" target="_blank" rel="noopener">Ingressos</a></p></div>
+        <div class="feat"><h3>Camarote</h3><p>O lugar mais exclusivo da casa: vista do alto para o telão principal e 4 TVs só para o Camarote. <a class="tl" href="https://ingressos.bardamassa.com.br" target="_blank" rel="noopener">Ingressos</a></p></div>
         <div class="feat"><h3>Esplanada pet friendly</h3><p>Seu cachorro pode vir junto na área externa.</p></div>
         <div class="feat"><h3>Brinquedoteca e Espaço Teen</h3><p>Brinquedoteca sem custo, ou com recreador por R$ 29,90 por criança. Fliperamas para a turma maior.</p></div>
       </div>
@@ -581,6 +619,12 @@ footer a:hover{color:var(--fg)}
       <p class="eyebrow">Gastronomia · cozinha do chef Marcão</p>
       <h2>Comer e beber</h2>
       <p class="intro">Do almoço da semana à resenha do fim de tarde, a cozinha fica aberta até o último apito.</p>
+      <div class="mosaic food">
+        <figure><img src="foto-petiscos.jpg" alt="Petiscos com chopp" width="1200" height="1800" loading="lazy" decoding="async"><figcaption>Petiscos</figcaption></figure>
+        <figure><img src="foto-burger.jpg" alt="Hambúrguer da casa" width="1200" height="1800" loading="lazy" decoding="async"><figcaption>Hambúrguer</figcaption></figure>
+        <figure><img src="foto-buffet.jpg" alt="Buffet do almoço" width="1200" height="800" loading="lazy" decoding="async"><figcaption>Buffet liberado</figcaption></figure>
+        <figure><img src="foto-sobremesa.jpg" alt="Sobremesa com calda de chocolate" width="1200" height="800" loading="lazy" decoding="async"><figcaption>Sobremesas</figcaption></figure>
+      </div>
       <div class="menu-grid">
         <div class="dish"><span class="when">Segunda a sexta · 11h30 às 15h</span><h3>Almoço executivo</h3><p>Buffet liberado para o almoço do dia a dia, perto do trabalho e com jogo na tela.</p></div>
         <div class="dish sat"><span class="when">Sábado · almoço</span><h3>Feijoada com samba</h3><p>Buffet liberado com feijoada, frios, queijos, massas e proteínas. O gol chega no compasso do pandeiro.</p></div>
@@ -612,17 +656,27 @@ footer a:hover{color:var(--fg)}
     </div>
   </section>
 
+  <section class="eventband" id="eventos">
+    <img src="foto-salao.jpg" alt="" width="1200" height="800" loading="lazy" decoding="async">
+    <div class="wrap">
+      <p class="eyebrow">Eventos e grupos</p>
+      <h2>Seu evento no maior sports bar da América Latina</h2>
+      <p>Aniversário, confraternização, evento da empresa ou o jogo com a turma toda. De uma mesa a um setor inteiro, com telão, cardápio e bebidas no formato que o seu grupo precisa.</p>
+      <a class="btn solid" href="https://wa.me/5531983309415?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20eventos%20e%20reservas%20no%20Bar%20da%20Massa." target="_blank" rel="noopener">Falar com o comercial</a>
+    </div>
+  </section>
+
   <section class="block" id="duvidas">
     <div class="wrap">
       <p class="eyebrow">Dúvidas</p>
       <h2>Antes de vir</h2>
       <div class="faq">
         <details><summary>Preciso reservar?</summary><p>Fora de dia de jogo do Galo, até metade da casa fica para <a class="tl" href="https://reserva.tagme.com.br/bar-da-massa" target="_blank" rel="noopener">reservas na Tagme</a> e o restante é por ordem de chegada. Em dia de jogo do Galo, a casa toda pode ser garantida por <a class="tl" href="https://ingressos.bardamassa.com.br" target="_blank" rel="noopener">ingresso de setor</a>, então vale comprar antes.</p></details>
-        <details><summary>Como funcionam os ingressos em dia de jogo?</summary><p>Você escolhe o setor (Esplanada, Geral, Tribuna, Arquibancada ou Camarote). Nos jogos Open Food, todos os setores incluem Open Food, e o Camarote ainda tem Open Bar. Cada jogo mostra no card o que está incluído. <a class="tl" href="#jogos">Ver setores</a>.</p></details>
-        <details><summary>Criança paga?</summary><p>Até 4 anos é isento. De 5 a 9 anos paga 50% do valor. A partir de 10 anos, valor integral. A brinquedoteca é sem custo; com recreador, R$ 29,90 por criança.</p></details>
+        <details><summary>Como funcionam os ingressos em dia de jogo?</summary><p>Você escolhe o setor (Esplanada, Geral, Tribuna, Arquibancada ou Camarote) e garante o seu lugar. Cada jogo tem o seu formato: alguns incluem Open Food, e no Camarote pode ter Open Bar. O que vem no ingresso aparece no card do jogo e na página de compra. <a class="tl" href="#jogos">Ver setores</a>.</p></details>
+        <details><summary>Criança paga?</summary><p>Até 3 anos é isento. De 4 a 9 anos paga 50% do valor. A partir de 10 anos, valor integral. A brinquedoteca é sem custo; com recreador, R$ 29,90 por criança.</p></details>
         <details><summary>Vocês passam outros jogos além do Galo?</summary><p>Sim. Futebol, Fórmula 1, UFC, tênis, NBA e NFL, conforme a <a class="tl" href="#agenda">agenda</a>. Em dia de jogo do Galo, ele tem prioridade em todas as telas.</p></details>
         <details><summary>Tem couvert?</summary><p>Sim, em dias de jogo, eventos especiais e noites com música ao vivo.</p></details>
-        <details><summary>Posso levar meu cachorro?</summary><p>Pode. Pets são bem-vindos na esplanada, a área externa.</p></details>
+        <details><summary>Posso levar meu cachorro?</summary><p>Pode. Pets são bem-vindos na Esplanada, a nossa área externa.</p></details>
         <details><summary>O bar é acessível?</summary><p>Sim, exceto o camarote e alguns lugares da arquibancada. Cão-guia é bem-vindo em todos os espaços.</p></details>
         <details><summary>Fazem eventos fechados?</summary><p>Fazemos. Aniversário, confraternização ou evento da empresa: <a class="tl" href="https://wa.me/5531983309415?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20eventos%20e%20reservas%20no%20Bar%20da%20Massa." target="_blank" rel="noopener">fale com o comercial no WhatsApp</a>.</p></details>
       </div>
@@ -976,7 +1030,7 @@ footer a:hover{color:var(--fg)}
     if (!list.length){
       var hasFuture = GALO.some(function(g){ return g.d >= now.date; });
       if (hasFuture){ sec.hidden = true; return; }
-      var ht = document.getElementById('heroTicket'); if (ht) ht.hidden = true;
+      var ht = document.getElementById('heroTicket'); if (ht){ ht.hidden = true; var rb = ht.parentNode.querySelector('.btn.ghost'); if (rb){ rb.classList.remove('ghost'); rb.classList.add('solid'); } }
       document.getElementById('bigTitle').textContent = 'O Galo volta em 2027';
       document.getElementById('bigList').innerHTML = '<article class="bg-card">'
         + '<div class="bg-crest"><img src="'+GALO_CREST+'" alt="Escudo do Galo"></div>'

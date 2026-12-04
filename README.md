@@ -6,6 +6,7 @@ Site publicado em **https://bardamassa.com.br** pelo GitHub Pages, a partir da b
 
 - O site inteiro é **um único arquivo**: `index.html`. HTML, estilos, scripts, logo oficial e escudo estão todos dentro dele.
 - `CNAME` diz ao GitHub Pages que o domínio é `bardamassa.com.br`. Não apagar.
+- `foto-*.jpg` são as fotos da casa usadas no site (vindas do banco de imagens do Drive, reduzidas para cerca de 200 KB cada). Para trocar uma foto, suba outra com o mesmo nome.
 - `og.png` é a imagem de prévia quando o link é compartilhado (WhatsApp, Instagram). 1200 x 630 px.
 - `.nojekyll` desliga o processamento do GitHub. Não apagar.
 - O DNS do domínio fica na Cloudflare: 4 registros A no `@` (185.199.108.153, .109.153, .110.153, .111.153) e CNAME `www` para `diretoriabdm.github.io`, todos em **Somente DNS** (nuvem cinza). O subdomínio `ingressos` é da Ticketwork e não deve ser alterado.
