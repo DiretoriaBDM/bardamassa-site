@@ -332,7 +332,10 @@ th{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;c
 td.sname{font-family:var(--display);font-weight:800;font-size:22px;text-transform:uppercase;white-space:nowrap}
 td .inc{font-weight:600}
 .row-cam td{background:var(--panel)}
-.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;margin-top:28px}
+.notes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:4px}
+.notes p{border-top:2px solid var(--fg);padding-top:12px}
+@media (max-width:1060px){.notes{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:22px}}
+@media (max-width:620px){.notes{grid-template-columns:1fr}}
 .notes p{margin:0;color:var(--muted);font-size:15px}
 .notes p strong{color:var(--fg);display:block;margin-bottom:2px}
 
@@ -590,7 +593,7 @@ footer a:hover{color:var(--fg)}
         <article class="sector cam"><img src="foto-setor-camarote.jpg" alt="Brinde com Chopp Brahma" width="900" height="600" loading="lazy" decoding="async"><div class="sb"><h3>Camarote</h3><p>No alto, com vista exclusiva do telão de 150 m² e 4 TVs só para o Camarote.</p></div></article>
       </div>
       <div class="notes">
-        <p><strong>O que está incluído</strong>Cada jogo tem o seu formato: em alguns, o ingresso inclui Open Food, e o Camarote pode ter Open Bar. Tudo o que vem no seu ingresso aparece no card do jogo e na página de compra.</p>
+        <p><strong>O que está incluído</strong>Cada jogo tem o seu formato: alguns incluem Open Food, e o Camarote pode ter Open Bar. Confira no card do jogo.</p>
         <p><strong>Couvert</strong>Cobrado em dias de jogo, eventos especiais e noites com música ao vivo.</p>
         <p><strong>Valores para crianças</strong>Até 3 anos: isento. De 4 a 9 anos: 50% do valor. A partir de 10 anos: valor integral.</p>
         <p><strong>Grupos e eventos fechados</strong>Aniversário, confraternização ou evento da empresa: <a class="tl" href="https://wa.me/5531983309415?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20eventos%20e%20reservas%20no%20Bar%20da%20Massa." target="_blank" rel="noopener">fale com o nosso comercial no WhatsApp</a>.</p>
