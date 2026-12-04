@@ -455,11 +455,11 @@ footer a:hover{color:var(--fg)}
 .crests{display:inline-flex;align-items:center;gap:10px}
 .crests img{width:34px;height:34px;object-fit:contain;display:block}
 .crests b{font-family:var(--display);font-weight:800;font-size:15px;color:var(--muted)}
-.cover .crests.big{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);gap:14px}
-.cover .crests.big img{width:72px;height:72px;padding:8px;background:#fff;border-radius:50%;box-shadow:0 2px 10px rgba(0,0,0,.18)}
-.cover .crests.big b{color:inherit;font-size:20px}
+.cover .crests.big{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);flex-direction:column;gap:4px}
+.cover .crests.big img{width:58px;height:58px;padding:7px;background:#fff;border-radius:50%;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.cover .crests.big b{color:inherit;font-size:16px;line-height:1}
 .cover.has-crests svg{opacity:.12}
-@media (max-width:560px){.cover .crests.big img{width:58px;height:58px}}
+@media (max-width:560px){.cover .crests.big{flex-direction:row;gap:12px}.cover .crests.big img{width:58px;height:58px}}
 </style>
 
 <header class="top">
