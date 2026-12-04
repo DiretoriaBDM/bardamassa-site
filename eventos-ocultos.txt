@@ -1,0 +1,4 @@
+# Eventos da Ticketwork que NÃO devem aparecer no site.
+# Um número por linha (o número que vem depois de "__" no link do evento).
+# Para voltar a mostrar, apague a linha.
+4230  # Réveillon Bar da Massa (em avaliação, 04/12/2026)

@@ -42,3 +42,17 @@ Site publicado em **https://bardamassa.com.br** pelo GitHub Pages, a partir da b
 - Visual: nunca azul nem vermelho. Logo oficial sempre a partir dos arquivos oficiais, nunca recriada com fonte. Área externa é "Esplanada". Escrever "Chopp Brahma".
 - Mesma informação igual em todo o site, no evento da Ticketwork e no Instagram.
 - Sem travessões nos textos.
+
+## Eventos da casa (automático)
+
+- Os eventos de **ingressos.bardamassa.com.br** aparecem sozinhos no topo de "Próximos eventos".
+- Um robô do GitHub (Actions › "Sincronizar eventos da Ticketwork") lê a Ticketwork **de hora em hora** e grava `eventos.json`. O site lê esse arquivo.
+- Para rodar na hora: aba **Actions** › "Sincronizar eventos da Ticketwork" › **Run workflow**.
+- Para **esconder** um evento do site (ex.: evento só para medir demanda): coloque o número dele (o que vem depois de `__` no link) em `eventos-ocultos.txt`.
+- Texto próprio para um evento: objeto `TW_TEXTO` no `index.html` (pelo número do evento). Sem isso, o site usa o início da descrição da Ticketwork.
+- O script fica em `scripts/sincronizar_eventos.py`.
+
+## Escudos dos clubes
+
+- Os cards mostram os escudos quando o título é "Time A x Time B" e os dois times estão no objeto `LOGOS` do `index.html` (arquivos oficiais servidos pela ESPN). O escudo do Galo é o arquivo oficial do site.
+- Time novo: acrescentar no `LOGOS` com o código da ESPN.

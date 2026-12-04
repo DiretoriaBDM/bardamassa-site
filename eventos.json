@@ -1,0 +1,26 @@
+{
+  "atualizado": "2026-12-04T19:50-03:00",
+  "fonte": "https://ingressos.bardamassa.com.br",
+  "eventos": [
+    {
+      "id": "4240",
+      "url": "https://ingressos.bardamassa.com.br/palmeiras-x-gremio-final-copa-do-brasil__4240",
+      "titulo": "Palmeiras x Grêmio | Final Copa do Brasil",
+      "inicio": "2026-12-06T13:00:00-03:00",
+      "fim": "2026-12-06T23:59:00-03:00",
+      "imagem": "https://img-assets.ticketwork.com.br/events/9d40781d27db82930e191519fcfea917.jpg",
+      "resumo": "Como funciona o seu ingresso. A partir das 13h00, sua mesa já está disponível para você.",
+      "vendas": "abertas"
+    },
+    {
+      "id": "4242",
+      "url": "https://ingressos.bardamassa.com.br/1a-churrascada-da-massa__4242",
+      "titulo": "1ª Churrascada da Massa",
+      "inicio": "2026-12-12T12:00:00-03:00",
+      "fim": "2026-12-12T18:00:00-03:00",
+      "imagem": "https://img-assets.ticketwork.com.br/events/d83ed89658522d45e11a4b194800be5f.png",
+      "resumo": "Vem aí a 1ª Churrascada da Massa! Bar da Massa × Texas American Barbecue: o churrasco americano defumado do Texas na casa do Galo.",
+      "vendas": "abertas"
+    }
+  ]
+}

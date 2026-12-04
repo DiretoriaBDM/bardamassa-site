@@ -433,6 +433,33 @@ footer a:hover{color:var(--fg)}
 @media (max-width:620px){.sector-grid{grid-template-columns:1fr 1fr}.sector h3{font-size:17px}.sector .sb{padding:12px 12px 14px}}
 .dish{padding-top:0}
 .dish-img{width:calc(100% + 40px);max-width:none;height:auto;margin:0 -20px 6px;aspect-ratio:3/2;object-fit:cover;display:block}
+/* Eventos da casa (Ticketwork) */
+.house{margin:0 0 34px}
+.house-h{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(22px,2.4vw,30px);margin:0 0 14px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.house-h span{font-family:var(--body);font-weight:500;text-transform:none;font-size:14px;color:var(--muted)}
+.house-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+.hcard .hsub{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
+.hcard .btn{align-self:flex-start;margin-top:auto}
+.hcard{background:var(--panel);border:2px solid var(--gold);display:flex;flex-direction:column;min-width:0}
+.hcard .himg{position:relative;aspect-ratio:16/9;background:#0F0F11;overflow:hidden}
+.hcard .himg img{width:100%;height:100%;object-fit:cover;display:block}
+.hcard .hdate{position:absolute;left:10px;top:10px;background:var(--gold);color:#0F0F11;font-family:var(--display);font-weight:900;line-height:1;padding:8px 10px;text-align:center;text-transform:uppercase}
+.hcard .hdate b{display:block;font-size:26px}.hcard .hdate small{font-size:12px;letter-spacing:.06em}
+.hcard .hb{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.hcard .hwhen{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.hcard h4{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:24px;line-height:1.05;margin:0}
+.hcard p{margin:0;color:var(--muted);font-size:14px;line-height:1.45}
+.hcard .go.off{margin-top:auto}
+.hcard .crests{margin:2px 0}
+/* Escudos dos clubes */
+.crests{display:inline-flex;align-items:center;gap:10px}
+.crests img{width:34px;height:34px;object-fit:contain;display:block}
+.crests b{font-family:var(--display);font-weight:800;font-size:15px;color:var(--muted)}
+.cover .crests.big{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);gap:14px}
+.cover .crests.big img{width:72px;height:72px;padding:8px;background:#fff;border-radius:50%;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.cover .crests.big b{color:inherit;font-size:20px}
+.cover.has-crests svg{opacity:.12}
+@media (max-width:560px){.cover .crests.big img{width:58px;height:58px}}
 </style>
 
 <header class="top">
@@ -546,6 +573,10 @@ footer a:hover{color:var(--fg)}
       <p class="eyebrow">Agenda da casa</p>
       <h2>Próximos eventos</h2>
       <p class="intro">Todos os jogos do Galo passam aqui, junto com as grandes decisões do esporte e a música da casa. Escolha o seu e garanta a mesa.</p>
+      <div class="house" id="house" hidden>
+        <h3 class="house-h">Eventos da casa <span>ingressos à venda em ingressos.bardamassa.com.br</span></h3>
+        <div class="house-grid" id="houseGrid"></div>
+      </div>
       <div class="filterbox">
         <div class="frow"><span class="flabel">Tipo</span>
           <div class="seg" role="group" aria-label="Filtrar por tipo" id="filters">
@@ -798,7 +829,6 @@ footer a:hover{color:var(--fg)}
     {d:'2026-12-13', t:'15h', label:'15h e 18h05', dur:330, title:'Domingo de NFL', comp:'Semana 14 da temporada regular', tv:'Game Pass e DAZN', tag:'NFL'},
     {d:'2026-12-13', t:'16h', dur:115, title:'Crystal Palace x Manchester United', comp:'Premier League', tag:'Futebol'},
     // ===== Eventos da casa (ingressos.bardamassa.com.br) =====
-    {d:'2026-12-12', t:'12h', label:'12h às 18h', dur:360, own:true, cat:'music', title:'1ª Churrascada da Massa', comp:'Churrasco americano defumado do Texas, com Texas American Barbecue · shows de Dannier Cooper (country) e Pagode do Rei', pill:'Evento da casa', status:'Ingressos à venda', link:'https://ingressos.bardamassa.com.br/1a-churrascada-da-massa__4242', cta:'Comprar ingresso', note:'Open food completo e open bar com Chopp Brahma, cerveja, água, refrigerante e suco. Ingressos limitados.'},
     // Réveillon (31/12) fora do site: em avaliação, não divulgar até confirmar.
     // Qua 16/12
     {d:'2026-12-16', t:'13h', dur:130, title:'Final da Copa Intercontinental', comp:'PSG x vencedor da Copa Challenger · Doha', tv:'Globo e CazéTV', tag:'Futebol'}
@@ -814,8 +844,8 @@ footer a:hover{color:var(--fg)}
   var MUSIC_DATES = {};
   // Horário do samba na feijoada de sábado, quando definido
   var SAMBA_AT = {}
-  // Sábados sem feijoada (evento da casa no almoço)
-  var NO_FEIJOADA = {'2026-12-12':true};
+  // Sábados sem feijoada (além dos sábados com evento da casa no almoço, que saem sozinhos)
+  var NO_FEIJOADA = {};
   var CLOSE = {0:'22h',1:'0h',2:'0h',3:'0h',4:'1h',5:'1h',6:'1h'};
   // Happy hour: a partir de 03/11/2026, todos os dias das 16h30 às 19h30, exceto feriados e dias de jogo do Galo
   var HAPPY_FROM = '2026-11-03';
@@ -939,10 +969,21 @@ footer a:hover{color:var(--fg)}
       list.push({d:x.d, kind: x.cat === 'music' ? 'event' : 'sport', cat: x.cat || 'sport', tier: x.cat === 'music' ? 'house' : 'sport', soon:x.soon, status:x.status, fin:isFinal(x.comp), title:x.title, comp:x.comp, tv:x.tv, tag:x.tag, link:x.link, cta:x.cta, note:x.note, pill:x.pill,
         t: x.label || x.t, start: s === null ? 1250 : s, end: s === null ? 1440 : s + (x.dur || GAME_MINUTES), hasTime: s !== null});
     });
+    var linked = {}, houseLunch = {};
+    SPORTS.forEach(function(x){ if (x.link) linked[x.link] = true; });
+    TW_EVENTS.forEach(function(ev){
+      var a = twParse(ev.inicio), b = twParse(ev.fim);
+      if (!a || a.d < from || a.d > to) return;
+      if (linked[ev.url]) return;
+      if (a.mins <= 14*60 && (!b || b.d > a.d || b.mins >= 14*60)) houseLunch[a.d] = true;
+      list.push({d:a.d, kind:'event', cat:'house', tier:'house', title:ev.titulo, comp:TW_TEXTO[ev.id] || ev.resumo, pill:'Evento da casa',
+        link: ev.vendas !== 'em breve' ? ev.url : null, soon: ev.vendas === 'em breve', status:'Ingressos à venda', cta:'Comprar ingresso',
+        t: twWhen(ev), start:a.mins, end: b && b.d === a.d ? b.mins : 1440, hasTime:true});
+    });
     for (var cur = from; cur <= to; cur = addDays(cur,1)){
       var w = dow(cur);
       if (w === 1 && !galoDays[cur]) list.push({d:cur, kind:'sport', cat:'sport', tier:'sport', title:'Segunda de EAFC27', comp:'EA Sports FC 27 no telão, toda segunda à noite', tag:'EAFC', pill:'Toda segunda', note:'Toda segunda à noite tem EAFC27 no maior telão de LED indoor da América Latina.', t:'À noite', start:19*60+30, end:23*60+30, hasTime:true});
-      if (w === 6 && !NO_FEIJOADA[cur]) list.push({d:cur, kind:'feijoada', cat:'music', tier:'house', title:'Feijoada com samba', when: SAMBA_AT[cur] ? 'Samba a partir das '+SAMBA_AT[cur] : 'No almoço', sambaAt:SAMBA_AT[cur], start:12*60, end:17*60});
+      if (w === 6 && !NO_FEIJOADA[cur] && !houseLunch[cur]) list.push({d:cur, kind:'feijoada', cat:'music', tier:'house', title:'Feijoada com samba', when: SAMBA_AT[cur] ? 'Samba a partir das '+SAMBA_AT[cur] : 'No almoço', sambaAt:SAMBA_AT[cur], start:12*60, end:17*60});
       var m = MUSIC_DATES[cur] || MUSIC[w];
       if (m && !galoDays[cur]) list.push({d:cur, kind:'music', cat:'music', tier:'house', title:m.title, when:m.when, desc:m.desc, start:m.start, end:m.end});
     }
@@ -954,6 +995,86 @@ footer a:hover{color:var(--fg)}
     return d === now.date ? '<span class="rel">Hoje</span>' : d === addDays(now.date,1) ? '<span class="rel">Amanhã</span>' : '';
   }
 
+
+  /* ---------- Escudos dos clubes (arquivos oficiais servidos pela ESPN) ---------- */
+  var ESPN_LOGO = 'https://a.espncdn.com/i/teamlogos/';
+  var LOGOS = {
+    // Brasil (Série A 2027)
+    'Athletico-PR':'soccer/500/3458','Bahia':'soccer/500/9967','Botafogo':'soccer/500/6086','Chapecoense':'soccer/500/9318','Corinthians':'soccer/500/874','Coritiba':'soccer/500/3456','Cruzeiro':'soccer/500/2022','Flamengo':'soccer/500/819','Fluminense':'soccer/500/3445','Grêmio':'soccer/500/6273','Internacional':'soccer/500/1936','Mirassol':'soccer/500/9169','Palmeiras':'soccer/500/2029','Bragantino':'soccer/500/6079','Red Bull Bragantino':'soccer/500/6079','Remo':'soccer/500/4936','Santos':'soccer/500/2674','São Paulo':'soccer/500/2026','Vasco':'soccer/500/3454','Vasco da Gama':'soccer/500/3454','Vitória':'soccer/500/3457',
+    // Exterior
+    'Toluca':'soccer/500/223','Mamelodi Sundowns':'soccer/500/7084','Brentford':'soccer/500/337','Manchester City':'soccer/500/382','Tottenham':'soccer/500/367','Arsenal':'soccer/500/359','Aston Villa':'soccer/500/362','PSG':'soccer/500/160','Bayern':'soccer/500/132','Slavia Praha':'soccer/500/494','Manchester United':'soccer/500/360','Leipzig':'soccer/500/11420','Roma':'soccer/500/104','Sporting':'soccer/500/2250','Borussia Dortmund':'soccer/500/124','Inter':'soccer/500/110','LASK':'soccer/500/4411','Fenerbahçe':'soccer/500/436','Liverpool':'soccer/500/364','Leeds':'soccer/500/357','Chelsea':'soccer/500/363','Crystal Palace':'soccer/500/384',
+    // NBA e NFL
+    'Hawks':'nba/500/atl','76ers':'nba/500/phi','Mavericks':'nba/500/dal','Spurs':'nba/500/sa','Pistons':'nba/500/det','Celtics':'nba/500/bos','Trail Blazers':'nba/500/por','Grizzlies':'nba/500/mem','Patriots':'nfl/500/ne','Vikings':'nfl/500/min'
+  };
+  function logoOf(name){
+    name = (name || '').trim();
+    if (/^(galo|atl[eé]tico(-mg| mineiro)?)$/i.test(name)) return GALO_CREST;
+    return LOGOS[name] ? ESPN_LOGO + LOGOS[name] + '.png' : null;
+  }
+  function crests(title, big){
+    var parts = String(title || '').split('|')[0].split(/ x /i);
+    if (parts.length !== 2) return '';
+    var a = logoOf(parts[0]), b = logoOf(parts[1]);
+    if (!a || !b) return '';
+    return '<span class="crests'+(big ? ' big' : '')+'" aria-hidden="true"><img src="'+a+'" alt="" loading="lazy"><b>x</b><img src="'+b+'" alt="" loading="lazy"></span>';
+  }
+
+  /* ---------- Eventos da casa: lidos de eventos.json (sincronizado da Ticketwork de hora em hora) ---------- */
+  var TW_EVENTS = [];
+  // Texto próprio para algum evento (pelo número do link). Se não tiver, usa o resumo da Ticketwork.
+  var TW_TEXTO = {
+    '4240':'A grande decisão no telão de 150 m². Mesa garantida a partir das 13h, com chegada até 15h45.'
+  };
+  function twParse(iso){
+    var m = /^(\d{4}-\d{2}-\d{2})T(\d{2}):(\d{2})/.exec(iso || '');
+    return m ? {d:m[1], mins:+m[2]*60 + +m[3]} : null;
+  }
+  function hhmm(m){ var h = Math.floor(m/60) % 24, mi = m % 60; return h + 'h' + (mi ? String(mi).padStart(2,'0') : ''); }
+  function twWhen(ev){
+    var a = twParse(ev.inicio), b = twParse(ev.fim);
+    if (!a) return 'Horário a confirmar';
+    if (b && b.d === a.d && b.mins - a.mins >= 30 && b.mins < 23*60+59) return hhmm(a.mins) + ' às ' + hhmm(b.mins);
+    return 'A partir das ' + hhmm(a.mins);
+  }
+  function twFuture(now){
+    return TW_EVENTS.filter(function(ev){
+      var end = twParse(ev.fim) || twParse(ev.inicio);
+      return end && (end.d > now.date || (end.d === now.date && end.mins > now.mins));
+    });
+  }
+  function renderHouse(now){
+    var box = document.getElementById('house'), grid = document.getElementById('houseGrid');
+    var list = twFuture(now);
+    if (!list.length){ box.hidden = true; return; }
+    grid.innerHTML = list.map(function(ev){
+      var a = twParse(ev.inicio), dt = parse(a.d);
+      var open = ev.vendas !== 'em breve';
+      var btn = open
+        ? '<a class="btn solid" href="'+esc(ev.url)+'" target="_blank" rel="noopener">'+(/ x /i.test(ev.titulo) ? 'Garantir minha mesa' : 'Comprar ingresso')+'</a>'
+        : '<span class="go off">Reservas em breve</span>';
+      return '<article class="hcard">'
+        + '<div class="himg">'+(ev.imagem ? '<img src="'+esc(ev.imagem)+'" alt="" loading="lazy">' : '')
+        +   '<div class="hdate"><b>'+dt.getUTCDate()+'</b><small>'+MO[dt.getUTCMonth()]+'</small></div></div>'
+        + '<div class="hb"><span class="hwhen">'+esc(WD[dt.getUTCDay()]+' · '+twWhen(ev))+relTag(a.d, now)+'</span>'
+        +   crests(ev.titulo)
+        +   '<h4>'+vs(ev.titulo.split('|')[0].trim())+'</h4>'
+        +   (ev.titulo.indexOf('|') > -1 ? '<span class="hsub">'+esc(ev.titulo.split('|').slice(1).join(' ').trim())+'</span>' : '')
+        +   '<p>'+esc(TW_TEXTO[ev.id] || ev.resumo || '')+'</p>'
+        +   btn + '</div></article>';
+    }).join('');
+    box.hidden = false;
+  }
+  function loadHouse(){
+    var urls = ['https://raw.githubusercontent.com/DiretoriaBDM/bardamassa-site/main/eventos.json', 'eventos.json'];
+    (function tryNext(i){
+      if (i >= urls.length) return;
+      fetch(urls[i] + '?t=' + Date.now(), {cache:'no-store'})
+        .then(function(r){ if (!r.ok) throw 0; return r.json(); })
+        .then(function(j){ TW_EVENTS = (j && j.eventos) || []; lastKey = ''; tick(); })
+        .catch(function(){ tryNext(i+1); });
+    })(0);
+  }
+
   /* ---------- Colmeia: próximos eventos ---------- */
   var hive = document.getElementById('hive');
   var filter = 'all', period = 'week', sport = null;
@@ -961,6 +1082,7 @@ footer a:hover{color:var(--fg)}
   function lastRegistered(now){
     var last = addDays(now.date, HOUSE_WEEKS*7);
     GALO.concat(SPORTS).forEach(function(x){ if (x.d > last) last = x.d; });
+    TW_EVENTS.forEach(function(ev){ var a = twParse(ev.inicio); if (a && a.d > last) last = a.d; });
     return last;
   }
 
@@ -1023,7 +1145,7 @@ footer a:hover{color:var(--fg)}
     var sp = spOf(e);
     var meta = [e.venue, e.tv ? 'Transmissão: '+e.tv : null].filter(Boolean).map(esc).join(' · ');
     return '<article class="'+cls+' sp-'+sp+'" data-k="'+e.cat+'" data-s="'+(e.kind === 'galo' || e.kind === 'sport' ? sp : '')+'" data-days="'+daysUntil(e.d, now)+'">'
-      + '<div class="cover cv-'+artOf(e)+'">'+ART.cover(artOf(e))+'<div class="shade"></div>'
+      + '<div class="cover cv-'+artOf(e)+(crests(e.title) ? ' has-crests' : '')+'">'+ART.cover(artOf(e))+crests(e.title, true)+'<div class="shade"></div>'
       +   '<div class="hex"><b>'+(e.tbdDate ? '?' : day)+'</b><small>'+mo+'</small></div>'
       +   '<span class="status '+st.cls+'">'+st.txt+'</span>'
       + '</div>'
@@ -1248,11 +1370,13 @@ footer a:hover{color:var(--fg)}
     syncTickets(now);
     renderStatus(now);
     var key = now.date + '|' + GALO.map(function(g){ return g.ticket ? 1 : 0; }).join('') + '|' + upcoming(now).map(function(e){ return e.d+e.kind+(e.live?'L':''); }).join(',');
-    if (key !== lastKey){ lastKey = key; renderHive(now); }
+    if (key !== lastKey){ lastKey = key; renderHive(now); renderHouse(now); }
     renderDays(now);
   }
   tick();
+  loadHouse();
   setInterval(tick, 60000);
+  setInterval(loadHouse, 15*60000);
 })();
 </script>
 
