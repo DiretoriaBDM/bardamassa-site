@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-09T19:20-03:00",
+  "atualizado": "2026-12-09T21:16-03:00",
   "fonte": "https://ingressos.bardamassa.com.br",
   "eventos": [
     {
@@ -10,16 +10,6 @@
       "fim": "2026-12-12T18:00:00-03:00",
       "imagem": "https://img-assets.ticketwork.com.br/events/d83ed89658522d45e11a4b194800be5f.png",
       "resumo": "Vem aí a 1ª Churrascada da Massa! Bar da Massa × Texas American Barbecue: o churrasco americano defumado do Texas na casa do Galo.",
-      "vendas": "abertas"
-    },
-    {
-      "id": "4305",
-      "url": "https://ingressos.bardamassa.com.br/palmeiras-x-mamelodi-sundowns-semifinal-do-mundial__4305",
-      "titulo": "Palmeiras x Mamelodi Sundowns | Semifinal do Mundial",
-      "inicio": "2026-12-12T12:00:00-03:00",
-      "fim": "2026-12-12T18:00:00-03:00",
-      "imagem": "https://img-assets.ticketwork.com.br/events/53ab550c7ba359df98acf69bcea657ac.png",
-      "resumo": "Data/horário do jogo: sábado, 12 de dezembro de 2026, às 14h (horário de Brasília)Competição: semifinal do Mundial de Clubes (Copa Intercontinental da FIFA), no Estádio…",
       "vendas": "abertas"
     }
   ]
