@@ -795,7 +795,13 @@ footer a:hover{color:var(--fg)}
   // Jogos do Galo. t = horário de Brasília ou null (a confirmar). link = link do jogo no Ticketwork (sem link: Reservas em breve).
   // saleFrom = abertura das vendas ('AAAA-MM-DD HH:MM'); antes disso o jogo fica como Reservas em breve. note = aviso do jogo (ex.: sem Open Food).
   var GALO = [
-    // Temporada 2026 encerrada em 02/12 (Bahia x Galo). Os jogos de 2027 entram aqui quando a tabela sair.
+    // Campeonato Mineiro 2027, primeira fase (tabela da FMF de 18/11/2026). Transmissão a confirmar.
+    {d:'2027-01-06', t:'20h', home:'Galo', away:'Minas do Sul', comp:'Campeonato Mineiro · 1ª rodada', venue:'Arena MRV'},
+    {d:'2027-01-09', t:'18h', home:'Uberlândia', away:'Galo', comp:'Campeonato Mineiro · 2ª rodada', venue:'Parque do Sabiá, Uberlândia'},
+    {d:'2027-01-13', t:'20h', home:'Galo', away:'URT', comp:'Campeonato Mineiro · 3ª rodada', venue:'Arena MRV'},
+    {d:'2027-01-17', t:'17h', home:'Cruzeiro', away:'Galo', comp:'Campeonato Mineiro · 4ª rodada · clássico', venue:'Mineirão'},
+    {d:'2027-01-20', t:'20h', home:'Galo', away:'América', comp:'Campeonato Mineiro · 5ª rodada', venue:'Arena MRV'},
+    {d:'2027-01-23', t:'16h', home:'Democrata-SL', away:'Galo', comp:'Campeonato Mineiro · 6ª rodada', venue:'Arena do Jacaré, Sete Lagoas'}
   ];
 
   // Outras programações esportivas. label = horário exibido quando há mais de um; dur = duração em minutos.
@@ -819,19 +825,61 @@ footer a:hover{color:var(--fg)}
     {d:'2026-12-09', t:'17h', dur:115, title:'Borussia Dortmund x Inter', comp:'Champions League · 6ª rodada · e mais LASK x Fenerbahçe', tag:'Futebol'},
     // Qui 10/12
     {d:'2026-12-10', t:'22h15', dur:210, title:'Patriots x Vikings', comp:'NFL · Thursday Night Football', tv:'Prime Video', tag:'NFL'},
+    // ===== 11 a 31/12 (renovada em 11/12 pelo doc 09 - PROGRAMAÇÃO ESPORTIVA, registro de 09/12) =====
+    // Fora do horário: card principal do UFC 335 (12/12, 23h), Sunday Night da NFL, jogos de domingo às 11h, Patriots x Chiefs (seg 21/12, 22h15), Aston Villa x Leeds (26/12, 9h30) e Nuggets x Warriors (25/12, 0h30).
     // Sex 11/12
-    {d:'2026-12-11', t:null, title:'Final da NBA Cup', comp:'Indianápolis', tv:'Prime Video', tag:'NBA'},
-    // Sáb 12/12
-    {d:'2026-12-12', t:'12h', dur:115, title:'Liverpool x Leeds', comp:'Premier League', tag:'Futebol'},
-    {d:'2026-12-12', t:'14h', dur:130, title:'Copa Challenger', comp:'Copa Intercontinental · vencedor de Palmeiras x Toluca contra o Mamelodi Sundowns · Doha', tv:'Globo e CazéTV', tag:'Futebol'},
+    {d:'2026-12-11', t:'22h30', label:'22h30 · horário a confirmar', dur:150, title:'Final da NBA Cup', comp:'Indianápolis', tv:'Prime Video', tag:'NBA'},
+    // Sáb 12/12 (1ª Churrascada da Massa entra sozinha pela Ticketwork)
+    {d:'2026-12-12', t:'12h', dur:115, title:'Liverpool x Leeds', comp:'Premier League · e mais Fulham x Brentford e Ipswich x Newcastle', tag:'Futebol'},
+    {d:'2026-12-12', t:'14h', dur:130, title:'Copa Challenger', comp:'Copa Intercontinental · Mamelodi Sundowns contra o vencedor de Palmeiras x Toluca · Doha', tv:'Globo e CazéTV', tag:'Futebol'},
     {d:'2026-12-12', t:'14h30', dur:115, title:'Manchester City x Chelsea', comp:'Premier League', tag:'Futebol'},
+    {d:'2026-12-12', t:'21h', label:'21h até o fechamento', dur:240, own:true, title:'UFC 335', comp:'Preliminares e início do card principal', tag:'UFC'},
     // Dom 13/12
-    {d:'2026-12-13', t:'15h', label:'15h e 18h05', dur:330, title:'Domingo de NFL', comp:'Semana 14 da temporada regular', tv:'Game Pass e DAZN', tag:'NFL'},
+    {d:'2026-12-13', t:'13h', dur:115, title:'Atlético de Madrid x Valencia', comp:'LaLiga · e mais Coventry x Aston Villa às 13h30 pela Premier League', tag:'Futebol'},
+    {d:'2026-12-13', t:'15h', label:'15h e 18h25', dur:330, title:'Domingo de NFL', comp:'Colts x Eagles, Bears x Dolphins e Ravens x Buccaneers às 15h; Chiefs x Bengals e Rams x 49ers às 18h25', tv:'ESPN e SporTV', tag:'NFL'},
     {d:'2026-12-13', t:'16h', dur:115, title:'Crystal Palace x Manchester United', comp:'Premier League', tag:'Futebol'},
-    // ===== Eventos da casa (ingressos.bardamassa.com.br) =====
-    // Réveillon (31/12) fora do site: em avaliação, não divulgar até confirmar.
+    // Seg 14/12
+    {d:'2026-12-14', t:'17h', dur:115, title:'Hull x Tottenham', comp:'Premier League', tag:'Futebol'},
+    // Ter 15/12
+    {d:'2026-12-15', t:'19h30', dur:110, own:true, cat:'music', title:'Sessão de cinema: Carros', comp:'O filme no telão de LED de 150 m², com Chopp Brahma e cozinha aberta', pill:'Evento da casa'},
     // Qua 16/12
-    {d:'2026-12-16', t:'13h', dur:130, title:'Final da Copa Intercontinental', comp:'PSG x vencedor da Copa Challenger · Doha', tv:'Globo e CazéTV', tag:'Futebol'}
+    {d:'2026-12-16', t:'13h', dur:130, title:'Final da Copa Intercontinental', comp:'PSG x vencedor da Copa Challenger · Doha', tv:'Globo e CazéTV', tag:'Futebol'},
+    {d:'2026-12-16', t:'17h', dur:115, title:'Bayern x Barcelona', comp:'Champions League feminina · e mais Inter x Arsenal, Roma x Real Madrid e PSG x Juventus', tag:'Futebol'},
+    // Qui 17/12
+    {d:'2026-12-17', t:'17h', dur:115, title:'Panathinaikos x Brighton', comp:'Conference League · e mais Ajax x Getafe e Atalanta x Mjällby', tag:'Futebol'},
+    {d:'2026-12-17', t:'22h15', dur:180, title:'49ers x Chargers', comp:'NFL · Thursday Night Football', tv:'ESPN e SporTV', tag:'NFL'},
+    // Sex 18/12
+    {d:'2026-12-18', t:'16h45', dur:115, title:'Lecce x Inter', comp:'Série A italiana · e mais Frosinone x Lazio às 14h30', tag:'Futebol'},
+    // Sáb 19/12
+    {d:'2026-12-19', t:'12h', dur:115, title:'Manchester City x Hull', comp:'Premier League · e mais Leeds x Fulham, Nottingham Forest x Everton e Bournemouth x Coventry', tag:'Futebol'},
+    {d:'2026-12-19', t:'14h30', dur:115, title:'Liverpool x Tottenham', comp:'Premier League', tag:'Futebol'},
+    {d:'2026-12-19', t:'16h45', dur:115, title:'Roma x Juventus', comp:'Série A italiana', tag:'Futebol'},
+    {d:'2026-12-19', t:'19h', label:'19h e 22h20', dur:330, title:'Sábado de NFL', comp:'Seahawks x Eagles às 19h e Bears x Bills às 22h20', tv:'ESPN e SporTV', tag:'NFL'},
+    // Dom 20/12
+    {d:'2026-12-20', t:'13h30', dur:115, title:'Arsenal x Manchester United', comp:'Premier League', tag:'Futebol'},
+    {d:'2026-12-20', t:'15h', label:'15h, 18h05 e 18h25', dur:330, title:'Domingo de NFL', comp:'Ravens x Steelers, Dolphins x Packers e Browns x Giants às 15h; Cowboys x Rams, Broncos x Raiders e Jets x Cardinals à tarde', tv:'ESPN e SporTV', tag:'NFL'},
+    // Seg 21/12
+    {d:'2026-12-21', t:'17h', label:'17h · data a confirmar', dur:115, title:'Chelsea x Aston Villa', comp:'Premier League', tag:'Futebol'},
+    // Ter 22/12
+    {d:'2026-12-22', t:'17h', dur:115, title:'Inter x Lazio', comp:'Supercopa da Itália · jogo único no San Siro', tag:'Futebol'},
+    // Qui 24/12: véspera de Natal, a casa fecha às 16h (CLOSE_EARLY)
+    // Sex 25/12: Natal de NBA e NFL (sem música ao vivo)
+    {d:'2026-12-25', t:'14h', label:'14h, 16h30, 19h e 22h', dur:600, own:true, title:'Natal da NBA', comp:'Spurs x Knicks, Heat x Celtics, 76ers x Lakers e Thunder x Timberwolves', tv:'ESPN e Disney+', tag:'NBA'},
+    {d:'2026-12-25', t:'15h', label:'15h, 18h30 e 22h15', dur:540, own:true, title:'Natal da NFL', comp:'Packers x Bears, Bills x Broncos e Rams x Seahawks', tv:'Netflix, ESPN e SporTV', tag:'NFL'},
+    // Sáb 26/12: Boxing Day
+    {d:'2026-12-26', t:'12h', dur:115, title:'Boxing Day', comp:'Premier League · Everton x Sunderland, Fulham x Brighton, Ipswich x Brentford e Tottenham x Bournemouth', tag:'Futebol'},
+    {d:'2026-12-26', t:'14h30', dur:115, title:'Hull x Liverpool', comp:'Premier League · Boxing Day', tag:'Futebol'},
+    {d:'2026-12-26', t:'17h', dur:115, title:'Newcastle x Manchester City', comp:'Premier League · Boxing Day', tag:'Futebol'},
+    {d:'2026-12-26', t:'21h', dur:210, title:'Sábado de NFL', comp:'Buccaneers x Falcons, Bengals x Colts, Commanders x Vikings e Panthers x Steelers', tv:'ESPN e SporTV', tag:'NFL'},
+    // Dom 27/12
+    {d:'2026-12-27', t:'13h30', dur:115, title:'Manchester United x Nottingham Forest', comp:'Premier League', tag:'Futebol'},
+    {d:'2026-12-27', t:'15h', label:'15h, 18h05 e 18h25', dur:330, title:'Domingo de NFL', comp:'Chargers x Dolphins, Patriots x Jets, Browns x Ravens e Cardinals x Saints às 15h; Titans x Raiders e 49ers x Chiefs à tarde', tv:'ESPN e SporTV', tag:'NFL'},
+    {d:'2026-12-27', t:'16h', dur:115, title:'Crystal Palace x Arsenal', comp:'Premier League', tag:'Futebol'},
+    // Ter 29/12
+    {d:'2026-12-29', t:'17h15', dur:115, title:'Everton x Manchester City', comp:'Premier League · e mais Hull x Leeds e Tottenham x Brighton às 16h30', tag:'Futebol'},
+    // Qua 30/12
+    {d:'2026-12-30', t:'16h30', dur:115, title:'Fulham x Arsenal', comp:'Premier League · e mais Manchester United x Sunderland, Newcastle x Nottingham Forest, Crystal Palace x Bournemouth e Coventry x Brentford', tag:'Futebol'},
+    {d:'2026-12-30', t:'17h15', dur:115, title:'Aston Villa x Liverpool', comp:'Premier League · e mais Ipswich x Chelsea', tag:'Futebol'}
   ];
 
   // Programação fixa da casa por dia da semana (0 = domingo)
@@ -846,6 +894,10 @@ footer a:hover{color:var(--fg)}
   var SAMBA_AT = {}
   // Sábados sem feijoada (além dos sábados com evento da casa no almoço, que saem sozinhos)
   var NO_FEIJOADA = {};
+  // Datas com fechamento antecipado: sem happy hour, sem música e o bar fecha no horário indicado
+  var CLOSE_EARLY = {'2026-12-24':{label:'16h', mins:960, text:'Véspera de Natal: almoço e bar até as 16h'}};
+  // Datas sem música ao vivo
+  var NO_MUSIC = {'2026-12-25':true};
   var CLOSE = {0:'22h',1:'0h',2:'0h',3:'0h',4:'1h',5:'1h',6:'1h'};
   // Happy hour: a partir de 03/11/2026, todos os dias das 16h30 às 19h30, exceto feriados e dias de jogo do Galo
   var HAPPY_FROM = '2026-11-03';
@@ -946,7 +998,8 @@ footer a:hover{color:var(--fg)}
   // Regra: só entra na agenda o que tem pelo menos 75% da duração dentro do horário da casa
   var OPEN_MIN = 690, CLOSE_MIN = {0:1320,1:1440,2:1440,3:1440,4:1500,5:1500,6:1500};
   function fitsHours(d, start, end){
-    var ov = Math.max(0, Math.min(end, CLOSE_MIN[dow(d)]) - Math.max(start, OPEN_MIN));
+    var cl = CLOSE_EARLY[d] ? CLOSE_EARLY[d].mins : CLOSE_MIN[dow(d)];
+    var ov = Math.max(0, Math.min(end, cl) - Math.max(start, OPEN_MIN));
     return ov >= 0.75 * (end - start);
   }
 
@@ -982,10 +1035,10 @@ footer a:hover{color:var(--fg)}
     });
     for (var cur = from; cur <= to; cur = addDays(cur,1)){
       var w = dow(cur);
-      if (w === 1 && !galoDays[cur]) list.push({d:cur, kind:'sport', cat:'sport', tier:'sport', title:'Segunda de EAFC27', comp:'EA Sports FC 27 no telão, toda segunda à noite', tag:'EAFC', pill:'Toda segunda', note:'Toda segunda à noite tem EAFC27 no maior telão de LED indoor da América Latina.', t:'À noite', start:19*60+30, end:23*60+30, hasTime:true});
+      if (w === 1 && !galoDays[cur] && !CLOSE_EARLY[cur]) list.push({d:cur, kind:'sport', cat:'sport', tier:'sport', title:'Segunda de EAFC27', comp:'Venha jogar EA Sports FC 27 no telão, toda segunda à noite', tag:'EAFC', pill:'Toda segunda', note:'Toda segunda à noite, venha jogar EAFC27 no maior telão de LED indoor da América Latina.', t:'À noite', start:19*60+30, end:23*60+30, hasTime:true});
       if (w === 6 && !NO_FEIJOADA[cur] && !houseLunch[cur]) list.push({d:cur, kind:'feijoada', cat:'music', tier:'house', title:'Feijoada com samba', when: SAMBA_AT[cur] ? 'Samba a partir das '+SAMBA_AT[cur] : 'No almoço', sambaAt:SAMBA_AT[cur], start:12*60, end:17*60});
       var m = MUSIC_DATES[cur] || MUSIC[w];
-      if (m && !galoDays[cur]) list.push({d:cur, kind:'music', cat:'music', tier:'house', title:m.title, when:m.when, desc:m.desc, start:m.start, end:m.end});
+      if (m && !galoDays[cur] && !NO_MUSIC[cur] && !CLOSE_EARLY[cur]) list.push({d:cur, kind:'music', cat:'music', tier:'house', title:m.title, when:m.when, desc:m.desc, start:m.start, end:m.end});
     }
     list.sort(function(a,b){ return a.d !== b.d ? (a.d < b.d ? -1 : 1) : a.start - b.start; });
     return {list:list, galoDays:galoDays};
@@ -1004,7 +1057,7 @@ footer a:hover{color:var(--fg)}
     // Exterior
     'Toluca':'soccer/500/223','Mamelodi Sundowns':'soccer/500/7084','Brentford':'soccer/500/337','Manchester City':'soccer/500/382','Tottenham':'soccer/500/367','Arsenal':'soccer/500/359','Aston Villa':'soccer/500/362','PSG':'soccer/500/160','Bayern':'soccer/500/132','Slavia Praha':'soccer/500/494','Manchester United':'soccer/500/360','Leipzig':'soccer/500/11420','Roma':'soccer/500/104','Sporting':'soccer/500/2250','Borussia Dortmund':'soccer/500/124','Inter':'soccer/500/110','LASK':'soccer/500/4411','Fenerbahçe':'soccer/500/436','Liverpool':'soccer/500/364','Leeds':'soccer/500/357','Chelsea':'soccer/500/363','Crystal Palace':'soccer/500/384',
     // NBA e NFL
-    'Hawks':'nba/500/atl','76ers':'nba/500/phi','Mavericks':'nba/500/dal','Spurs':'nba/500/sa','Pistons':'nba/500/det','Celtics':'nba/500/bos','Trail Blazers':'nba/500/por','Grizzlies':'nba/500/mem','Patriots':'nfl/500/ne','Vikings':'nfl/500/min'
+    'Hawks':'nba/500/atl','76ers':'nba/500/phi','Mavericks':'nba/500/dal','Spurs':'nba/500/sa','Pistons':'nba/500/det','Celtics':'nba/500/bos','Trail Blazers':'nba/500/por','Grizzlies':'nba/500/mem','Patriots':'nfl/500/ne','Vikings':'nfl/500/min','49ers':'nfl/500/sf','Chargers':'nfl/500/lac'
   };
   function logoOf(name){
     name = (name || '').trim();
@@ -1176,10 +1229,13 @@ footer a:hover{color:var(--fg)}
   function renderBig(now, ev){
     var sec = document.getElementById('destaques');
     var list = ev.filter(function(e){ return e.kind === 'galo' && daysUntil(e.d, now) <= BIG_DAYS; }).slice(0, 4);
+    // Botão "Comprar ingresso de jogo" só aparece com jogo do Galo à venda; sem isso, "Reservar mesa" vira o principal
+    var anyTicket = GALO.some(function(g){ return g.d >= now.date && g.ticket; });
+    var ht0 = document.getElementById('heroTicket');
+    if (ht0){ var rb0 = ht0._rb || (ht0._rb = ht0.parentNode.querySelector('.btn.ghost')); ht0.hidden = !anyTicket; if (rb0){ rb0.classList.toggle('ghost', anyTicket); rb0.classList.toggle('solid', !anyTicket); } }
     if (!list.length){
       var hasFuture = GALO.some(function(g){ return g.d >= now.date; });
       if (hasFuture){ sec.hidden = true; return; }
-      var ht = document.getElementById('heroTicket'); if (ht){ ht.hidden = true; var rb = ht.parentNode.querySelector('.btn.ghost'); if (rb){ rb.classList.remove('ghost'); rb.classList.add('solid'); } }
       document.getElementById('bigTitle').textContent = 'O Galo volta em 2027';
       document.getElementById('bigList').innerHTML = '<article class="bg-card">'
         + '<div class="bg-crest"><img src="'+GALO_CREST+'" alt="Escudo do Galo"></div>'
@@ -1276,8 +1332,10 @@ footer a:hover{color:var(--fg)}
       if (e.kind === 'galo' && e.g.music !== false) items.push({tier:'house', art:'musica', t:'', title:'Música ao vivo', sub:e.g.musicText || 'Antes ou depois do jogo do Galo', start:e.start+1, end:e.end, nocta:true});
     });
     var hh = HAPPY_EXTRA[d] || HAPPY[w];
-    if (hh && d >= HAPPY_FROM && !galoDays[d] && !HOLIDAYS[d]) items.push({tier:'house', art:'bar', sp:'bar', t:hh[0], title:'Happy hour', sub:hh[3] || 'Chopp Brahma em dobro e vinho em taça a R$ 19,90', start:hh[1], end:hh[2], link:'menu'});
-    items.push({tier:'house', art:'bar', sp:'bar', t:'À noite', title:'Bar', sub:'Petiscos, chopp e drinks até o fechamento', start:19*60+1, end:CLOSE_MINS[w], link: galoDays[d] ? null : 'menu', nocta: !!galoDays[d]});
+    if (hh && d >= HAPPY_FROM && !galoDays[d] && !HOLIDAYS[d] && !CLOSE_EARLY[d]) items.push({tier:'house', art:'bar', sp:'bar', t:hh[0], title:'Happy hour', sub:hh[3] || 'Chopp Brahma em dobro e vinho em taça a R$ 19,90', start:hh[1], end:hh[2], link:'menu'});
+    var ce = CLOSE_EARLY[d];
+    if (ce) items.push({tier:'house', art:'bar', sp:'bar', t:'Até '+ce.label, title:'Bar', sub:ce.text, start:ce.mins-59, end:ce.mins, link:'menu'});
+    else items.push({tier:'house', art:'bar', sp:'bar', t:'À noite', title:'Bar', sub:'Petiscos, chopp e drinks até o fechamento', start:19*60+1, end:CLOSE_MINS[w], link: galoDays[d] ? null : 'menu', nocta: !!galoDays[d]});
     items.sort(function(a,b){ return a.start - b.start; });
     return items;
   }
@@ -1313,7 +1371,7 @@ footer a:hover{color:var(--fg)}
     var items = dayItems(d, now, data.galoDays, data.list);
     var cls = 'dcol' + (d < now.date ? ' past' : '') + (d === now.date ? ' today' : '');
     return '<div class="'+cls+'"><div class="dhead"><b>'+(mode === 'today' ? WD[w] : WDS[w]+' '+dt.getUTCDate()+'/'+String(dt.getUTCMonth()+1).padStart(2,'0'))+relTag(d, now)+'</b>'
-      + '<small>11h30 '+(CLOSE[w] === '22h' ? 'às' : 'à')+' '+CLOSE[w]+'</small></div>'
+      + '<small>11h30 '+(CLOSE_EARLY[d] ? 'às '+CLOSE_EARLY[d].label : (CLOSE[w] === '22h' ? 'às' : 'à')+' '+CLOSE[w])+'</small></div>'
       + '<ul class="items">'+items.map(function(it){ return itemHTML(it, d, now); }).join('')+'</ul></div>';
   }
 
@@ -1350,6 +1408,8 @@ footer a:hover{color:var(--fg)}
     var close = {0:22,1:24,2:24,3:24,4:25,5:25,6:25};
     var day = dow(now.date), mins = now.mins, opDay = day, opMins = mins, prev = (day+6)%7;
     if (mins < 60 && close[prev] === 25){ opDay = prev; opMins = mins + 1440; }
+    var ceNow = CLOSE_EARLY[now.date];
+    if (ceNow && opDay === day){ close = Object.assign({}, close); close[day] = ceNow.mins/60; }
     var open = opMins >= 690 && opMins < close[opDay]*60;
     var el = document.getElementById('status'), txt = document.getElementById('statusText');
     var h = close[opDay], label = h === 24 ? '0h' : h === 25 ? '1h' : h+'h';
