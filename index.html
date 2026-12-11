@@ -901,6 +901,8 @@ footer a:hover{color:var(--fg)}
   var CLOSE = {0:'22h',1:'0h',2:'0h',3:'0h',4:'1h',5:'1h',6:'1h'};
   // Happy hour: a partir de 03/11/2026, todos os dias das 16h30 às 19h30, exceto feriados e dias de jogo do Galo
   var HAPPY_FROM = '2026-11-03';
+  // Em dia de jogo do Galo não tem happy hour, exceto nas competições abaixo (decisão de 11/12: mantém no Campeonato Mineiro)
+  var HAPPY_ON_GALO = /Campeonato Mineiro/i;
   // Feriados nacionais e de Belo Horizonte (sem happy hour)
   var HOLIDAYS = {};
   ['2026-11-02','2026-11-15','2026-11-20','2026-12-08','2026-12-25','2027-01-01','2027-03-26','2027-04-21','2027-05-01','2027-05-27','2027-08-15','2027-09-07','2027-10-12','2027-11-02','2027-11-15','2027-11-20','2027-12-08','2027-12-25'].forEach(function(d){ HOLIDAYS[d] = true; });
@@ -1332,7 +1334,7 @@ footer a:hover{color:var(--fg)}
       if (e.kind === 'galo' && e.g.music !== false) items.push({tier:'house', art:'musica', t:'', title:'Música ao vivo', sub:e.g.musicText || 'Antes ou depois do jogo do Galo', start:e.start+1, end:e.end, nocta:true});
     });
     var hh = HAPPY_EXTRA[d] || HAPPY[w];
-    if (hh && d >= HAPPY_FROM && !galoDays[d] && !HOLIDAYS[d] && !CLOSE_EARLY[d]) items.push({tier:'house', art:'bar', sp:'bar', t:hh[0], title:'Happy hour', sub:hh[3] || 'Chopp Brahma em dobro e vinho em taça a R$ 19,90', start:hh[1], end:hh[2], link:'menu'});
+    if (hh && d >= HAPPY_FROM && (!galoDays[d] || HAPPY_ON_GALO.test((galoOn(d)||{}).comp||'')) && !HOLIDAYS[d] && !CLOSE_EARLY[d]) items.push({tier:'house', art:'bar', sp:'bar', t:hh[0], title:'Happy hour', sub:hh[3] || 'Chopp Brahma em dobro e vinho em taça a R$ 19,90', start:hh[1], end:hh[2], link:'menu'});
     var ce = CLOSE_EARLY[d];
     if (ce) items.push({tier:'house', art:'bar', sp:'bar', t:'Até '+ce.label, title:'Bar', sub:ce.text, start:ce.mins-59, end:ce.mins, link:'menu'});
     else items.push({tier:'house', art:'bar', sp:'bar', t:'À noite', title:'Bar', sub:'Petiscos, chopp e drinks até o fechamento', start:19*60+1, end:CLOSE_MINS[w], link: galoDays[d] ? null : 'menu', nocta: !!galoDays[d]});
