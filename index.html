@@ -825,61 +825,185 @@ footer a:hover{color:var(--fg)}
     {d:'2026-12-09', t:'17h', dur:115, title:'Borussia Dortmund x Inter', comp:'Champions League · 6ª rodada · e mais LASK x Fenerbahçe', tag:'Futebol'},
     // Qui 10/12
     {d:'2026-12-10', t:'22h15', dur:210, title:'Patriots x Vikings', comp:'NFL · Thursday Night Football', tv:'Prime Video', tag:'NFL'},
-    // ===== 11 a 31/12 (renovada em 11/12 pelo doc 09 - PROGRAMAÇÃO ESPORTIVA, registro de 09/12) =====
-    // Fora do horário: card principal do UFC 335 (12/12, 23h), Sunday Night da NFL, jogos de domingo às 11h, Patriots x Chiefs (seg 21/12, 22h15), Aston Villa x Leeds (26/12, 9h30) e Nuggets x Warriors (25/12, 0h30).
-    // Sex 11/12
-    {d:'2026-12-11', t:'22h', dur:150, title:'Spurs x Celtics', comp:'Final da NBA Cup · Indianápolis', tv:'Prime Video', tag:'NBA'},
-    // Sáb 12/12 (1ª Churrascada da Massa entra sozinha pela Ticketwork)
-    {d:'2026-12-12', t:'12h', dur:115, title:'Liverpool x Leeds', comp:'Premier League · e mais Fulham x Brentford e Ipswich x Newcastle', tag:'Futebol'},
-    {d:'2026-12-12', t:'14h', dur:130, title:'Copa Challenger', comp:'Copa Intercontinental · Mamelodi Sundowns contra o vencedor de Palmeiras x Toluca · Doha', tv:'Globo e CazéTV', tag:'Futebol'},
-    {d:'2026-12-12', t:'14h30', dur:115, title:'Manchester City x Chelsea', comp:'Premier League', tag:'Futebol'},
-    {d:'2026-12-12', t:'21h', label:'21h até o fechamento', dur:240, own:true, title:'UFC 335', comp:'Preliminares e início do card principal', tag:'UFC'},
-    // Dom 13/12
-    {d:'2026-12-13', t:'13h', dur:115, title:'Atlético de Madrid x Valencia', comp:'LaLiga · e mais Coventry x Aston Villa às 13h30 pela Premier League', tag:'Futebol'},
-    {d:'2026-12-13', t:'15h', label:'15h e 18h25', dur:330, title:'Domingo de NFL', comp:'Colts x Eagles, Bears x Dolphins e Ravens x Buccaneers às 15h; Chiefs x Bengals e Rams x 49ers às 18h25', tv:'ESPN e SporTV', tag:'NFL'},
-    {d:'2026-12-13', t:'16h', dur:115, title:'Crystal Palace x Manchester United', comp:'Premier League', tag:'Futebol'},
-    // Seg 14/12
-    {d:'2026-12-14', t:'17h', dur:115, title:'Hull x Tottenham', comp:'Premier League', tag:'Futebol'},
-    // Ter 15/12
-    {d:'2026-12-15', t:'19h30', dur:110, own:true, cat:'music', title:'Sessão de cinema: Carros', comp:'O filme no telão de LED de 150 m², com Chopp Brahma e cozinha aberta', pill:'Evento da casa'},
-    // Qua 16/12
-    {d:'2026-12-16', t:'13h', dur:130, title:'Final da Copa Intercontinental', comp:'PSG x vencedor da Copa Challenger · Doha', tv:'Globo e CazéTV', tag:'Futebol'},
-    {d:'2026-12-16', t:'17h', dur:115, title:'Bayern x Barcelona', comp:'Champions League feminina · e mais Inter x Arsenal, Roma x Real Madrid e PSG x Juventus', tag:'Futebol'},
-    // Qui 17/12
-    {d:'2026-12-17', t:'17h', dur:115, title:'Panathinaikos x Brighton', comp:'Conference League · e mais Ajax x Getafe e Atalanta x Mjällby', tag:'Futebol'},
-    {d:'2026-12-17', t:'22h15', dur:180, title:'49ers x Chargers', comp:'NFL · Thursday Night Football', tv:'ESPN e SporTV', tag:'NFL'},
-    // Sex 18/12
-    {d:'2026-12-18', t:'16h45', dur:115, title:'Lecce x Inter', comp:'Série A italiana · e mais Frosinone x Lazio às 14h30', tag:'Futebol'},
-    // Sáb 19/12
-    {d:'2026-12-19', t:'12h', dur:115, title:'Manchester City x Hull', comp:'Premier League · e mais Leeds x Fulham, Nottingham Forest x Everton e Bournemouth x Coventry', tag:'Futebol'},
-    {d:'2026-12-19', t:'14h30', dur:115, title:'Liverpool x Tottenham', comp:'Premier League', tag:'Futebol'},
-    {d:'2026-12-19', t:'16h45', dur:115, title:'Roma x Juventus', comp:'Série A italiana', tag:'Futebol'},
-    {d:'2026-12-19', t:'19h', label:'19h e 22h20', dur:330, title:'Sábado de NFL', comp:'Seahawks x Eagles às 19h e Bears x Bills às 22h20', tv:'ESPN e SporTV', tag:'NFL'},
-    // Dom 20/12
-    {d:'2026-12-20', t:'13h30', dur:115, title:'Arsenal x Manchester United', comp:'Premier League', tag:'Futebol'},
-    {d:'2026-12-20', t:'15h', label:'15h, 18h05 e 18h25', dur:330, title:'Domingo de NFL', comp:'Ravens x Steelers, Dolphins x Packers e Browns x Giants às 15h; Cowboys x Rams, Broncos x Raiders e Jets x Cardinals à tarde', tv:'ESPN e SporTV', tag:'NFL'},
+    // ===== 21/12 a 31/01 (renovada em 21/12 pelo doc 09 - PROGRAMAÇÃO ESPORTIVA, atualização de 21/12) =====
+    // Formato do doc 09: competição e horários; nome do jogo só em Galo ou jogo entre gigantes. Filtro de horário já aplicado no doc (own:true).
     // Seg 21/12
-    {d:'2026-12-21', t:'17h', dur:115, title:'Chelsea x Aston Villa', comp:'Premier League', tag:'Futebol'},
+    {d:'2026-12-21', t:'16h', dur:115, own:true, title:'LaLiga', comp:'Ao vivo no telão de 150 m² e nas 18 TVs 4K', tag:'Futebol'},
+    {d:'2026-12-21', t:'17h', dur:115, own:true, title:'Premier League', comp:'Ao vivo no telão de 150 m² e nas 18 TVs 4K', tag:'Futebol'},
+    {d:'2026-12-21', t:'21h', label:'21h, 21h30 e 22h', dur:210, own:true, title:'NBA', comp:'Jogos da NBA ao vivo no telão e nas TVs', tag:'NBA'},
     // Ter 22/12
-    {d:'2026-12-22', t:'17h', dur:115, title:'Inter x Lazio', comp:'Supercopa da Itália · jogo único no San Siro', tag:'Futebol'},
-    // Qui 24/12: véspera de Natal, a casa fecha às 16h (CLOSE_EARLY)
-    // Sex 25/12: Natal de NBA e NFL (sem música ao vivo)
-    {d:'2026-12-25', t:'14h', label:'14h, 16h30, 19h e 22h', dur:600, own:true, title:'Natal da NBA', comp:'Spurs x Knicks, Heat x Celtics, 76ers x Lakers e Thunder x Timberwolves', tv:'ESPN e Disney+', tag:'NBA'},
-    {d:'2026-12-25', t:'15h', label:'15h, 18h30 e 22h15', dur:540, own:true, title:'Natal da NFL', comp:'Packers x Bears, Bills x Broncos e Rams x Seahawks', tv:'Netflix, ESPN e SporTV', tag:'NFL'},
-    // Sáb 26/12: Boxing Day
-    {d:'2026-12-26', t:'12h', dur:115, title:'Boxing Day', comp:'Premier League · Everton x Sunderland, Fulham x Brighton, Ipswich x Brentford e Tottenham x Bournemouth', tag:'Futebol'},
-    {d:'2026-12-26', t:'14h30', dur:115, title:'Hull x Liverpool', comp:'Premier League · Boxing Day', tag:'Futebol'},
-    {d:'2026-12-26', t:'17h', dur:115, title:'Newcastle x Manchester City', comp:'Premier League · Boxing Day', tag:'Futebol'},
-    {d:'2026-12-26', t:'21h', dur:210, title:'Sábado de NFL', comp:'Buccaneers x Falcons, Bengals x Colts, Commanders x Vikings e Panthers x Steelers', tv:'ESPN e SporTV', tag:'NFL'},
+    {d:'2026-12-22', t:'17h', dur:115, own:true, title:'Supercopa da Itália', comp:'Final', tag:'Futebol'},
+    {d:'2026-12-22', t:'21h', label:'21h e 22h', dur:210, own:true, title:'NBA', comp:'Jogos da NBA ao vivo no telão e nas TVs', tag:'NBA'},
+    // Qua 23/12
+    {d:'2026-12-23', t:'21h', label:'21h, 21h30 e 22h', dur:210, own:true, title:'NBA', comp:'Jogos da NBA ao vivo no telão e nas TVs', tag:'NBA'},
+    // Sex 25/12
+    {d:'2026-12-25', t:'14h', label:'14h, 16h30 e 19h', dur:450, own:true, title:'NBA', comp:'Jogos da NBA ao vivo no telão e nas TVs', tag:'NBA'},
+    {d:'2026-12-25', t:'15h', label:'15h e 18h30', dur:405, own:true, title:'NFL', comp:'Jogos da NFL ao vivo no telão e nas TVs', tag:'NFL'},
+    // Sáb 26/12
+    {d:'2026-12-26', t:'12h', label:'12h, 14h30 e 17h', dur:415, own:true, title:'Premier League', comp:'Ao vivo no telão de 150 m² e nas 18 TVs 4K', tag:'Futebol'},
+    {d:'2026-12-26', t:'15h', label:'15h, 17h30, 19h, 20h, 21h e 22h', dur:570, own:true, title:'NBA', comp:'Jogos da NBA ao vivo no telão e nas TVs', tag:'NBA'},
+    {d:'2026-12-26', t:'18h30', label:'18h30 e 22h', dur:405, own:true, title:'NFL', comp:'Jogos da NFL ao vivo no telão e nas TVs', tag:'NFL'},
     // Dom 27/12
-    {d:'2026-12-27', t:'13h30', dur:115, title:'Manchester United x Nottingham Forest', comp:'Premier League', tag:'Futebol'},
-    {d:'2026-12-27', t:'15h', label:'15h, 18h05 e 18h25', dur:330, title:'Domingo de NFL', comp:'Chargers x Dolphins, Patriots x Jets, Browns x Ravens e Cardinals x Saints às 15h; Titans x Raiders e 49ers x Chiefs à tarde', tv:'ESPN e SporTV', tag:'NFL'},
-    {d:'2026-12-27', t:'16h', dur:115, title:'Crystal Palace x Arsenal', comp:'Premier League', tag:'Futebol'},
+    {d:'2026-12-27', t:'13h30', label:'13h30 e 16h', dur:265, own:true, title:'Premier League', comp:'Ao vivo no telão de 150 m² e nas 18 TVs 4K', tag:'Futebol'},
+    {d:'2026-12-27', t:'15h', label:'15h, 18h05 e 18h25', dur:400, own:true, title:'NFL', comp:'Jogos da NFL ao vivo no telão e nas TVs', tag:'NFL'},
+    {d:'2026-12-27', t:'17h30', label:'17h30 e 20h', dur:300, own:true, title:'NBA', comp:'Jogos da NBA ao vivo no telão e nas TVs', tag:'NBA'},
+    // Seg 28/12
+    {d:'2026-12-28', t:'21h30', label:'21h30 e 22h', dur:180, own:true, title:'NBA', comp:'Jogos da NBA ao vivo no telão e nas TVs', tag:'NBA'},
     // Ter 29/12
-    {d:'2026-12-29', t:'17h15', dur:115, title:'Everton x Manchester City', comp:'Premier League · e mais Hull x Leeds e Tottenham x Brighton às 16h30', tag:'Futebol'},
+    {d:'2026-12-29', t:'16h30', label:'16h30 e 17h15', dur:160, own:true, title:'Premier League', comp:'Ao vivo no telão de 150 m² e nas 18 TVs 4K', tag:'Futebol'},
+    {d:'2026-12-29', t:'21h', label:'21h e 22h', dur:210, own:true, title:'NBA', comp:'Jogos da NBA ao vivo no telão e nas TVs', tag:'NBA'},
     // Qua 30/12
-    {d:'2026-12-30', t:'16h30', dur:115, title:'Fulham x Arsenal', comp:'Premier League · e mais Manchester United x Sunderland, Newcastle x Nottingham Forest, Crystal Palace x Bournemouth e Coventry x Brentford', tag:'Futebol'},
-    {d:'2026-12-30', t:'17h15', dur:115, title:'Aston Villa x Liverpool', comp:'Premier League · e mais Ipswich x Chelsea', tag:'Futebol'}
+    {d:'2026-12-30', t:'16h30', label:'16h30 e 17h15', dur:160, own:true, title:'Premier League', comp:'Ao vivo no telão de 150 m² e nas 18 TVs 4K', tag:'Futebol'},
+    {d:'2026-12-30', t:'21h', label:'21h, 21h30 e 22h', dur:210, own:true, title:'NBA', comp:'Jogos da NBA ao vivo no telão e nas TVs', tag:'NBA'},
+    // Sex 01/01
+    {d:'2027-01-01', t:'17h', dur:115, own:true, title:'Premier League', comp:'Ao vivo no telão de 150 m² e nas 18 TVs 4K', tag:'Futebol'},
+    {d:'2027-01-01', t:'19h', dur:150, own:true, title:'NBA', comp:'Jogos da NBA ao vivo no telão e nas TVs', tag:'NBA'},
+    // Sáb 02/01
+    {d:'2027-01-02', t:'12h', dur:115, own:true, title:'Premier League', comp:'Ao vivo no telão de 150 m² e nas 18 TVs 4K', tag:'Futebol'},
+    {d:'2027-01-02', t:'12h15', label:'12h15, 14h30 e 17h', dur:400, own:true, title:'LaLiga', comp:'Ao vivo no telão de 150 m² e nas 18 TVs 4K', tag:'Futebol'},
+    {d:'2027-01-02', t:'13h', label:'13h e 17h', dur:355, own:true, title:'Ligue 1', comp:'Ao vivo no telão de 150 m² e nas 18 TVs 4K', tag:'Futebol'},
+    {d:'2027-01-02', t:'14h', label:'14h e 16h45', dur:280, own:true, title:'Série A italiana', comp:'Ao vivo no telão de 150 m² e nas 18 TVs 4K', tag:'Futebol'},
+    {d:'2027-01-02', t:'15h', label:'15h, 19h, 21h, 21h30, 22h, 22h30 e 23h', dur:630, own:true, title:'NBA', comp:'Jogos da NBA ao vivo no telão e nas TVs', tag:'NBA'},
+    {d:'2027-01-02', t:'18h30', label:'18h30 e 22h', dur:405, own:true, title:'NFL', comp:'Jogos da NFL ao vivo no telão e nas TVs', tag:'NFL'},
+    {d:'2027-01-02', t:'19h', dur:115, own:true, title:'Atlético x Ponte Preta', comp:'Copinha · Galo sub-20', tag:'Futebol'},
+    // Dom 03/01
+    {d:'2027-01-03', t:'12h15', label:'12h15, 14h30 e 17h', dur:400, own:true, title:'LaLiga', comp:'Ao vivo no telão de 150 m² e nas 18 TVs 4K', tag:'Futebol'},
+    {d:'2027-01-03', t:'13h15', label:'13h15 e 16h45', dur:325, own:true, title:'Ligue 1', comp:'Ao vivo no telão de 150 m² e nas 18 TVs 4K', tag:'Futebol'},
+    {d:'2027-01-03', t:'14h', label:'14h e 16h45', dur:280, own:true, title:'Série A italiana', comp:'Ao vivo no telão de 150 m² e nas 18 TVs 4K', tag:'Futebol'},
+    {d:'2027-01-03', t:'15h', label:'15h, 18h05 e 18h25', dur:400, own:true, title:'NFL', comp:'Jogos da NFL ao vivo no telão e nas TVs', tag:'NFL'},
+    {d:'2027-01-03', t:'19h', label:'19h, 19h30 e 20h', dur:210, own:true, title:'NBA', comp:'Jogos da NBA ao vivo no telão e nas TVs', tag:'NBA'},
+    // Seg 04/01
+    {d:'2027-01-04', t:'17h', dur:115, own:true, title:'LaLiga', comp:'Ao vivo no telão de 150 m² e nas 18 TVs 4K', tag:'Futebol'},
+    {d:'2027-01-04', t:'21h', label:'21h e 22h', dur:210, own:true, title:'NBA', comp:'Jogos da NBA ao vivo no telão e nas TVs', tag:'NBA'},
+    // Ter 05/01
+    {d:'2027-01-05', t:'14h30', label:'14h30 e 16h45', dur:250, own:true, title:'Série A italiana', comp:'Ao vivo no telão de 150 m² e nas 18 TVs 4K', tag:'Futebol'},
+    {d:'2027-01-05', t:'16h30', label:'16h30 e 17h15', dur:160, own:true, title:'Premier League', comp:'Ao vivo no telão de 150 m² e nas 18 TVs 4K', tag:'Futebol'},
+    {d:'2027-01-05', t:'18h45', dur:115, own:true, title:'União-TO x Atlético', comp:'Copinha · Galo sub-20', tag:'Futebol'},
+    {d:'2027-01-05', t:'21h', label:'21h, 21h30 e 22h', dur:210, own:true, title:'NBA', comp:'Jogos da NBA ao vivo no telão e nas TVs', tag:'NBA'},
+    // Qua 06/01
+    {d:'2027-01-06', t:'14h', label:'14h e 16h45', dur:280, own:true, title:'Série A italiana', comp:'Ao vivo no telão de 150 m² e nas 18 TVs 4K', tag:'Futebol'},
+    {d:'2027-01-06', t:'16h30', label:'16h30 e 17h15', dur:160, own:true, title:'Premier League', comp:'Ao vivo no telão de 150 m² e nas 18 TVs 4K', tag:'Futebol'},
+    {d:'2027-01-06', t:'21h30', label:'21h30 e 22h', dur:180, own:true, title:'NBA', comp:'Jogos da NBA ao vivo no telão e nas TVs', tag:'NBA'},
+    // Qui 07/01
+    {d:'2027-01-07', t:'14h30', label:'14h30 e 16h45', dur:250, own:true, title:'Série A italiana', comp:'Ao vivo no telão de 150 m² e nas 18 TVs 4K', tag:'Futebol'},
+    {d:'2027-01-07', t:'17h', dur:115, own:true, title:'Premier League', comp:'Ao vivo no telão de 150 m² e nas 18 TVs 4K', tag:'Futebol'},
+    {d:'2027-01-07', t:'21h', label:'21h, 21h30, 22h e 22h30', dur:240, own:true, title:'NBA', comp:'Jogos da NBA ao vivo no telão e nas TVs', tag:'NBA'},
+    // Sex 08/01
+    {d:'2027-01-08', t:'16h30', dur:115, own:true, title:'Bundesliga', comp:'Ao vivo no telão de 150 m² e nas 18 TVs 4K', tag:'Futebol'},
+    {d:'2027-01-08', t:'16h30', label:'16h30 e 16h45', dur:130, own:true, title:'FA Cup', comp:'Ao vivo no telão de 150 m² e nas 18 TVs 4K', tag:'Futebol'},
+    {d:'2027-01-08', t:'20h15', dur:115, own:true, title:'Francana x Atlético', comp:'Copinha · Galo sub-20', tag:'Futebol'},
+    {d:'2027-01-08', t:'21h', label:'21h, 21h30 e 22h', dur:210, own:true, title:'NBA', comp:'Jogos da NBA ao vivo no telão e nas TVs', tag:'NBA'},
+    // Sáb 09/01
+    {d:'2027-01-09', t:'11h30', label:'11h30 e 14h30', dur:295, own:true, title:'Bundesliga', comp:'Ao vivo no telão de 150 m² e nas 18 TVs 4K', tag:'Futebol'},
+    {d:'2027-01-09', t:'14h', label:'14h e 16h45', dur:280, own:true, title:'Série A italiana', comp:'Ao vivo no telão de 150 m² e nas 18 TVs 4K', tag:'Futebol'},
+    {d:'2027-01-09', t:'14h15', label:'14h15, 14h45 e 17h', dur:280, own:true, title:'FA Cup', comp:'Ao vivo no telão de 150 m² e nas 18 TVs 4K', tag:'Futebol'},
+    {d:'2027-01-09', t:'15h', label:'15h, 18h30 e 22h', dur:615, own:true, title:'NFL', comp:'Jogos da NFL ao vivo no telão e nas TVs', tag:'NFL'},
+    {d:'2027-01-09', t:'19h', label:'19h, 20h, 21h e 22h30', dur:360, own:true, title:'NBA', comp:'Jogos da NBA ao vivo no telão e nas TVs', tag:'NBA'},
+    // Dom 10/01
+    {d:'2027-01-10', t:'11h30', dur:115, own:true, title:'FA Cup', comp:'Ao vivo no telão de 150 m² e nas 18 TVs 4K', tag:'Futebol'},
+    {d:'2027-01-10', t:'11h30', label:'11h30 e 13h30', dur:235, own:true, title:'Bundesliga', comp:'Ao vivo no telão de 150 m² e nas 18 TVs 4K', tag:'Futebol'},
+    {d:'2027-01-10', t:'13h30', dur:115, own:true, title:'Chelsea x Manchester United', comp:'FA Cup', tag:'Futebol'},
+    {d:'2027-01-10', t:'14h', dur:115, own:true, title:'Série A italiana', comp:'Ao vivo no telão de 150 m² e nas 18 TVs 4K', tag:'Futebol'},
+    {d:'2027-01-10', t:'15h', label:'15h e 18h25', dur:400, own:true, title:'NFL', comp:'Jogos da NFL ao vivo no telão e nas TVs', tag:'NFL'},
+    {d:'2027-01-10', t:'16h45', dur:115, own:true, title:'Inter x Juventus', comp:'Série A italiana', tag:'Futebol'},
+    {d:'2027-01-10', t:'17h', label:'17h e 20h', dur:330, own:true, title:'NBA', comp:'Jogos da NBA ao vivo no telão e nas TVs', tag:'NBA'},
+    // Seg 11/01
+    {d:'2027-01-11', t:'14h30', label:'14h30 e 16h45', dur:250, own:true, title:'Série A italiana', comp:'Ao vivo no telão de 150 m² e nas 18 TVs 4K', tag:'Futebol'},
+    {d:'2027-01-11', t:'16h30', dur:115, own:true, title:'FA Cup', comp:'Ao vivo no telão de 150 m² e nas 18 TVs 4K', tag:'Futebol'},
+    {d:'2027-01-11', t:'21h', label:'21h, 21h30 e 22h', dur:210, own:true, title:'NBA', comp:'Jogos da NBA ao vivo no telão e nas TVs', tag:'NBA'},
+    // Ter 12/01
+    {d:'2027-01-12', t:'14h30', label:'14h30 e 16h30', dur:235, own:true, title:'Bundesliga', comp:'Ao vivo no telão de 150 m² e nas 18 TVs 4K', tag:'Futebol'},
+    {d:'2027-01-12', t:'21h30', label:'21h30 e 22h', dur:180, own:true, title:'NBA', comp:'Jogos da NBA ao vivo no telão e nas TVs', tag:'NBA'},
+    // Qua 13/01
+    {d:'2027-01-13', t:'14h30', label:'14h30 e 16h30', dur:235, own:true, title:'Bundesliga', comp:'Ao vivo no telão de 150 m² e nas 18 TVs 4K', tag:'Futebol'},
+    {d:'2027-01-13', t:'21h', label:'21h e 21h30', dur:180, own:true, title:'NBA', comp:'Jogos da NBA ao vivo no telão e nas TVs', tag:'NBA'},
+    // Qui 14/01
+    {d:'2027-01-14', t:'16h30', dur:115, own:true, title:'Bundesliga', comp:'Ao vivo no telão de 150 m² e nas 18 TVs 4K', tag:'Futebol'},
+    {d:'2027-01-14', t:'16h', label:'16h, 21h, 21h30, 22h e 23h', dur:570, own:true, title:'NBA', comp:'Jogos da NBA ao vivo no telão e nas TVs', tag:'NBA'},
+    // Sex 15/01
+    {d:'2027-01-15', t:'14h30', label:'14h30 e 16h45', dur:250, own:true, title:'Série A italiana', comp:'Ao vivo no telão de 150 m² e nas 18 TVs 4K', tag:'Futebol'},
+    {d:'2027-01-15', t:'16h30', dur:115, own:true, title:'Bundesliga', comp:'Ao vivo no telão de 150 m² e nas 18 TVs 4K', tag:'Futebol'},
+    {d:'2027-01-15', t:'16h45', dur:115, own:true, title:'Ligue 1', comp:'Ao vivo no telão de 150 m² e nas 18 TVs 4K', tag:'Futebol'},
+    {d:'2027-01-15', t:'21h', label:'21h, 21h30, 22h e 22h30', dur:240, own:true, title:'NBA', comp:'Jogos da NBA ao vivo no telão e nas TVs', tag:'NBA'},
+    // Sáb 16/01
+    {d:'2027-01-16', t:'11h30', label:'11h30 e 14h30', dur:295, own:true, title:'Bundesliga', comp:'Ao vivo no telão de 150 m² e nas 18 TVs 4K', tag:'Futebol'},
+    {d:'2027-01-16', t:'12h', label:'12h e 14h30', dur:265, own:true, title:'Premier League', comp:'Ao vivo no telão de 150 m² e nas 18 TVs 4K', tag:'Futebol'},
+    {d:'2027-01-16', t:'13h15', label:'13h15 e 16h45', dur:325, own:true, title:'Ligue 1', comp:'Ao vivo no telão de 150 m² e nas 18 TVs 4K', tag:'Futebol'},
+    {d:'2027-01-16', t:'14h', label:'14h e 16h45', dur:280, own:true, title:'Série A italiana', comp:'Ao vivo no telão de 150 m² e nas 18 TVs 4K', tag:'Futebol'},
+    {d:'2027-01-16', t:'14h30', label:'14h30, 21h, 21h30, 22h, 22h30 e 23h', dur:660, own:true, title:'NBA', comp:'Jogos da NBA ao vivo no telão e nas TVs', tag:'NBA'},
+    {d:'2027-01-16', t:'18h30', label:'18h30 e 22h', dur:405, own:true, title:'NFL Playoffs', comp:'Wild Card', tag:'NFL'},
+    {d:'2027-01-16', t:'19h', label:'A partir das 19h', dur:240, own:true, title:'UFC', comp:'Card ao vivo no telão', tag:'UFC'},
+    {d:'2027-01-16', t:'21h', label:'A partir das 21h', dur:180, own:true, title:'Australian Open', comp:'Grand Slam ao vivo, com as sessões de Melbourne', tag:'Tênis'},
+    // Dom 17/01
+    {d:'2027-01-17', t:'11h30', label:'11h30 e 13h30', dur:235, own:true, title:'Bundesliga', comp:'Ao vivo no telão de 150 m² e nas 18 TVs 4K', tag:'Futebol'},
+    {d:'2027-01-17', t:'12h30', label:'12h30, 15h, 17h30, 19h e 20h', dur:600, own:true, title:'NBA', comp:'Jogos da NBA ao vivo no telão e nas TVs', tag:'NBA'},
+    {d:'2027-01-17', t:'13h15', label:'13h15 e 16h45', dur:325, own:true, title:'Ligue 1', comp:'Ao vivo no telão de 150 m² e nas 18 TVs 4K', tag:'Futebol'},
+    {d:'2027-01-17', t:'13h30', dur:115, own:true, title:'Premier League', comp:'Ao vivo no telão de 150 m² e nas 18 TVs 4K', tag:'Futebol'},
+    {d:'2027-01-17', t:'14h', label:'14h e 16h45', dur:280, own:true, title:'Série A italiana', comp:'Ao vivo no telão de 150 m² e nas 18 TVs 4K', tag:'Futebol'},
+    {d:'2027-01-17', t:'15h', label:'15h e 18h30', dur:405, own:true, title:'NFL Playoffs', comp:'Wild Card', tag:'NFL'},
+    // Seg 18/01
+    {d:'2027-01-18', t:'14h', label:'14h, 16h30, 17h, 19h, 21h30 e 22h', dur:630, own:true, title:'NBA', comp:'Jogos da NBA ao vivo no telão e nas TVs', tag:'NBA'},
+    {d:'2027-01-18', t:'16h45', dur:115, own:true, title:'Série A italiana', comp:'Ao vivo no telão de 150 m² e nas 18 TVs 4K', tag:'Futebol'},
+    {d:'2027-01-18', t:'17h', dur:115, own:true, title:'Premier League', comp:'Ao vivo no telão de 150 m² e nas 18 TVs 4K', tag:'Futebol'},
+    {d:'2027-01-18', t:'21h', label:'A partir das 21h', dur:180, own:true, title:'Australian Open', comp:'Grand Slam ao vivo, com as sessões de Melbourne', tag:'Tênis'},
+    {d:'2027-01-18', t:'22h15', dur:195, own:true, title:'NFL Playoffs', comp:'Wild Card', tag:'NFL'},
+    // Ter 19/01
+    {d:'2027-01-19', t:'14h45', dur:115, own:true, title:'Champions League', comp:'Ao vivo no telão de 150 m² e nas 18 TVs 4K', tag:'Futebol'},
+    {d:'2027-01-19', t:'17h', dur:115, own:true, title:'Inter x Liverpool', comp:'Champions League', tag:'Futebol'},
+    {d:'2027-01-19', t:'21h', label:'21h, 21h30 e 22h', dur:210, own:true, title:'NBA', comp:'Jogos da NBA ao vivo no telão e nas TVs', tag:'NBA'},
+    {d:'2027-01-19', t:'21h', label:'A partir das 21h', dur:180, own:true, title:'Australian Open', comp:'Grand Slam ao vivo, com as sessões de Melbourne', tag:'Tênis'},
+    // Qua 20/01
+    {d:'2027-01-20', t:'14h45', dur:115, own:true, title:'Champions League', comp:'Ao vivo no telão de 150 m² e nas 18 TVs 4K', tag:'Futebol'},
+    {d:'2027-01-20', t:'17h', dur:115, own:true, title:'Manchester United x Bayern', comp:'Champions League', tag:'Futebol'},
+    {d:'2027-01-20', t:'21h', label:'21h, 21h30 e 22h', dur:210, own:true, title:'NBA', comp:'Jogos da NBA ao vivo no telão e nas TVs', tag:'NBA'},
+    {d:'2027-01-20', t:'21h', label:'A partir das 21h', dur:180, own:true, title:'Australian Open', comp:'Grand Slam ao vivo, com as sessões de Melbourne', tag:'Tênis'},
+    // Qui 21/01
+    {d:'2027-01-21', t:'21h30', label:'21h30 e 23h', dur:240, own:true, title:'NBA', comp:'Jogos da NBA ao vivo no telão e nas TVs', tag:'NBA'},
+    {d:'2027-01-21', t:'21h', label:'A partir das 21h', dur:180, own:true, title:'Australian Open', comp:'Grand Slam ao vivo, com as sessões de Melbourne', tag:'Tênis'},
+    // Sex 22/01
+    {d:'2027-01-22', t:'16h30', dur:115, own:true, title:'Bundesliga', comp:'Ao vivo no telão de 150 m² e nas 18 TVs 4K', tag:'Futebol'},
+    {d:'2027-01-22', t:'16h45', dur:115, own:true, title:'Série A italiana e Ligue 1', comp:'Ao vivo no telão de 150 m² e nas 18 TVs 4K', tag:'Futebol'},
+    {d:'2027-01-22', t:'21h', label:'21h, 21h30, 22h e 23h', dur:270, own:true, title:'NBA', comp:'Jogos da NBA ao vivo no telão e nas TVs', tag:'NBA'},
+    {d:'2027-01-22', t:'21h', label:'A partir das 21h', dur:180, own:true, title:'Australian Open', comp:'Grand Slam ao vivo, com as sessões de Melbourne', tag:'Tênis'},
+    // Sáb 23/01
+    {d:'2027-01-23', t:'11h30', label:'11h30 e 14h30', dur:295, own:true, title:'Bundesliga', comp:'Ao vivo no telão de 150 m² e nas 18 TVs 4K', tag:'Futebol'},
+    {d:'2027-01-23', t:'12h', label:'12h, 14h30 e 17h', dur:415, own:true, title:'Premier League', comp:'Ao vivo no telão de 150 m² e nas 18 TVs 4K', tag:'Futebol'},
+    {d:'2027-01-23', t:'13h15', label:'13h15 e 16h45', dur:325, own:true, title:'Ligue 1', comp:'Ao vivo no telão de 150 m² e nas 18 TVs 4K', tag:'Futebol'},
+    {d:'2027-01-23', t:'14h', label:'14h e 16h45', dur:280, own:true, title:'Série A italiana', comp:'Ao vivo no telão de 150 m² e nas 18 TVs 4K', tag:'Futebol'},
+    {d:'2027-01-23', t:'18h30', label:'18h30 e 22h15', dur:420, own:true, title:'NFL Playoffs', comp:'Divisional', tag:'NFL'},
+    {d:'2027-01-23', t:'19h', label:'19h, 20h, 21h, 22h e 23h', dur:390, own:true, title:'NBA', comp:'Jogos da NBA ao vivo no telão e nas TVs', tag:'NBA'},
+    {d:'2027-01-23', t:'19h', label:'A partir das 19h', dur:240, own:true, title:'UFC', comp:'Card ao vivo no telão', tag:'UFC'},
+    {d:'2027-01-23', t:'21h', label:'A partir das 21h', dur:180, own:true, title:'Australian Open', comp:'Grand Slam ao vivo, com as sessões de Melbourne', tag:'Tênis'},
+    // Dom 24/01
+    {d:'2027-01-24', t:'11h30', label:'11h30, 13h30 e 15h30', dur:355, own:true, title:'Bundesliga', comp:'Ao vivo no telão de 150 m² e nas 18 TVs 4K', tag:'Futebol'},
+    {d:'2027-01-24', t:'13h15', label:'13h15 e 16h45', dur:325, own:true, title:'Ligue 1', comp:'Ao vivo no telão de 150 m² e nas 18 TVs 4K', tag:'Futebol'},
+    {d:'2027-01-24', t:'14h', label:'14h e 16h45', dur:280, own:true, title:'Série A italiana', comp:'Ao vivo no telão de 150 m² e nas 18 TVs 4K', tag:'Futebol'},
+    {d:'2027-01-24', t:'17h', label:'17h e 20h30', dur:405, own:true, title:'NFL Playoffs', comp:'Divisional', tag:'NFL'},
+    {d:'2027-01-24', t:'17h30', label:'17h30, 18h e 20h', dur:300, own:true, title:'NBA', comp:'Jogos da NBA ao vivo no telão e nas TVs', tag:'NBA'},
+    // Seg 25/01
+    {d:'2027-01-25', t:'16h45', dur:115, own:true, title:'Série A italiana', comp:'Ao vivo no telão de 150 m² e nas 18 TVs 4K', tag:'Futebol'},
+    {d:'2027-01-25', t:'21h', label:'21h, 21h30 e 22h', dur:210, own:true, title:'NBA', comp:'Jogos da NBA ao vivo no telão e nas TVs', tag:'NBA'},
+    {d:'2027-01-25', t:'21h', label:'A partir das 21h', dur:180, own:true, title:'Australian Open', comp:'Grand Slam ao vivo, com as sessões de Melbourne', tag:'Tênis'},
+    // Ter 26/01
+    {d:'2027-01-26', t:'21h', label:'21h, 21h30 e 22h', dur:210, own:true, title:'NBA', comp:'Jogos da NBA ao vivo no telão e nas TVs', tag:'NBA'},
+    {d:'2027-01-26', t:'21h', label:'A partir das 21h', dur:180, own:true, title:'Australian Open', comp:'Grand Slam ao vivo, com as sessões de Melbourne', tag:'Tênis'},
+    // Qua 27/01
+    {d:'2027-01-27', t:'17h', dur:115, own:true, title:'Champions League', comp:'Última rodada da fase de liga', tag:'Futebol'},
+    {d:'2027-01-27', t:'21h', label:'21h, 21h30 e 22h', dur:210, own:true, title:'NBA', comp:'Jogos da NBA ao vivo no telão e nas TVs', tag:'NBA'},
+    // Qui 28/01
+    {d:'2027-01-28', t:'21h', label:'21h, 22h e 23h', dur:270, own:true, title:'NBA', comp:'Jogos da NBA ao vivo no telão e nas TVs', tag:'NBA'},
+    // Sex 29/01
+    {d:'2027-01-29', t:'16h45', dur:115, own:true, title:'Ligue 1', comp:'Ao vivo no telão de 150 m² e nas 18 TVs 4K', tag:'Futebol'},
+    {d:'2027-01-29', t:'21h', label:'21h, 21h30, 22h e 22h30', dur:240, own:true, title:'NBA', comp:'Jogos da NBA ao vivo no telão e nas TVs', tag:'NBA'},
+    // Sáb 30/01
+    {d:'2027-01-30', t:'13h15', label:'13h15 e 16h45', dur:325, own:true, title:'Ligue 1', comp:'Ao vivo no telão de 150 m² e nas 18 TVs 4K', tag:'Futebol'},
+    {d:'2027-01-30', t:'14h30', label:'14h30, 17h, 19h30, 21h, 21h30, 22h e 22h30', dur:630, own:true, title:'NBA', comp:'Jogos da NBA ao vivo no telão e nas TVs', tag:'NBA'},
+    {d:'2027-01-30', t:'19h', label:'A partir das 19h', dur:240, own:true, title:'UFC', comp:'Card ao vivo no telão', tag:'UFC'},
+    // Dom 31/01
+    {d:'2027-01-31', t:'13h15', label:'13h15 e 16h45', dur:325, own:true, title:'Ligue 1', comp:'Ao vivo no telão de 150 m² e nas 18 TVs 4K', tag:'Futebol'},
+    {d:'2027-01-31', t:'13h30', dur:115, own:true, title:'Manchester City x Arsenal', comp:'Premier League', tag:'Futebol'},
+    {d:'2027-01-31', t:'17h', label:'17h e 20h', dur:330, own:true, title:'NBA', comp:'Jogos da NBA ao vivo no telão e nas TVs', tag:'NBA'},
+    {d:'2027-01-31', t:'17h', label:'17h e 20h30', dur:405, own:true, title:'NFL Playoffs', comp:'Finais de conferência', tag:'NFL'}
   ];
 
   // Programação fixa da casa por dia da semana (0 = domingo)
@@ -895,7 +1019,14 @@ footer a:hover{color:var(--fg)}
   // Sábados sem feijoada (além dos sábados com evento da casa no almoço, que saem sozinhos)
   var NO_FEIJOADA = {};
   // Datas com fechamento antecipado: sem happy hour, sem música e o bar fecha no horário indicado
-  var CLOSE_EARLY = {'2026-12-24':{label:'16h', mins:960, text:'Véspera de Natal: almoço e bar até as 16h'}};
+  var CLOSE_EARLY = {
+    '2026-12-24':{label:'16h', mins:960, text:'Véspera de Natal: almoço e bar até as 16h'},
+    '2026-12-25':{label:'22h', mins:1320, text:'Natal: aberto das 11h30 às 22h, com NBA e NFL de Natal'},
+    '2026-12-31':{label:'16h', mins:960, text:'Véspera de Ano Novo: almoço e bar até as 16h'},
+    '2027-01-01':{label:'22h', mins:1320, text:'Ano Novo: aberto das 11h30 às 22h'}
+  };
+  // Segundas com programação especial de EAFC27 no lugar do card semanal
+  var EAFC_SPECIAL = {'2027-01-25':{title:'Campeonato de EAFC27', comp:'Campeonato mensal da Massa no telão: venha competir', pill:'Campeonato', note:'Na última segunda do mês tem campeonato de EAFC27 no maior telão de LED indoor da América Latina.'}};
   // Datas sem música ao vivo
   var NO_MUSIC = {'2026-12-25':true};
   var CLOSE = {0:'22h',1:'0h',2:'0h',3:'0h',4:'1h',5:'1h',6:'1h'};
@@ -1037,7 +1168,8 @@ footer a:hover{color:var(--fg)}
     });
     for (var cur = from; cur <= to; cur = addDays(cur,1)){
       var w = dow(cur);
-      if (w === 1 && !galoDays[cur] && !CLOSE_EARLY[cur]) list.push({d:cur, kind:'sport', cat:'sport', tier:'sport', title:'Segunda de EAFC27', comp:'Venha jogar EA Sports FC 27 no telão, toda segunda à noite', tag:'EAFC', pill:'Toda segunda', note:'Toda segunda à noite, venha jogar EAFC27 no maior telão de LED indoor da América Latina.', t:'À noite', start:19*60+30, end:23*60+30, hasTime:true});
+      var ex = EAFC_SPECIAL[cur] || {};
+      if (w === 1 && !galoDays[cur] && !CLOSE_EARLY[cur]) list.push({d:cur, kind:'sport', cat:'sport', tier:'sport', title:ex.title || 'Segunda de EAFC27', comp:ex.comp || 'Venha jogar EA Sports FC 27 no telão, toda segunda à noite', tag:'EAFC', pill:ex.pill || 'Toda segunda', note:ex.note || 'Toda segunda à noite, venha jogar EAFC27 no maior telão de LED indoor da América Latina.', t:'À noite', start:19*60+30, end:23*60+30, hasTime:true});
       if (w === 6 && !NO_FEIJOADA[cur] && !houseLunch[cur]) list.push({d:cur, kind:'feijoada', cat:'music', tier:'house', title:'Feijoada com samba', when: SAMBA_AT[cur] ? 'Samba a partir das '+SAMBA_AT[cur] : 'No almoço', sambaAt:SAMBA_AT[cur], start:12*60, end:17*60});
       var m = MUSIC_DATES[cur] || MUSIC[w];
       if (m && !galoDays[cur] && !NO_MUSIC[cur] && !CLOSE_EARLY[cur]) list.push({d:cur, kind:'music', cat:'music', tier:'house', title:m.title, when:m.when, desc:m.desc, start:m.start, end:m.end});
