@@ -4,6 +4,8 @@ name: Publicar tour 360
 # Como usar: criar um Release com tag começando por "tour" (ex.: tour-2026-12-25)
 # e anexar o .zip do tour (com a pasta tour/ dentro). Ao publicar o Release,
 # este robô descompacta o arquivo na pasta tour/ e faz o commit.
+# Também dá para rodar em Actions > Run workflow, informando a tag e o repositório
+# do Release (ex.: o da prévia, DiretoriaBDM/bardamassa-previa).
 
 on:
   release:
@@ -13,6 +15,10 @@ on:
       tag:
         description: "Tag do Release com o .zip do tour"
         required: true
+      repo:
+        description: "Repositório onde está o Release (ex.: DiretoriaBDM/bardamassa-previa)"
+        required: false
+        default: "DiretoriaBDM/bardamassa-site"
 
 permissions:
   contents: write
@@ -27,13 +33,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - name: Baixar o .zip do Release
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.event.release.tag_name || inputs.tag }}
+          REPO: ${{ inputs.repo || github.repository }}
         run: |
           mkdir -p /tmp/tour
-          gh release download "$TAG" --pattern "*.zip" --dir /tmp/tour
+          gh release download "$TAG" --repo "$REPO" --pattern "*.zip" --dir /tmp/tour
           ls -la /tmp/tour
       - name: Descompactar em tour/
         run: |
@@ -48,5 +57,5 @@ jobs:
           git add -A tour
           if git diff --cached --quiet; then echo "Nada mudou."; exit 0; fi
           git commit -q -m "Tour 360° publicado em /tour"
-          git pull --rebase -q
-          git push
+          git pull --rebase -q origin main
+          git push origin HEAD:main
