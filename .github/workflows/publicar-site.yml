@@ -1,0 +1,66 @@
+name: Publicar o site (da prévia para o oficial)
+
+# Copia a prévia (DiretoriaBDM/bardamassa-previa) para bardamassa.com.br.
+# Como usar: Actions > Publicar o site > Run workflow.
+# Não mexe em eventos.json, eventos-ocultos.txt, CNAME, scripts/, README, robôs nem nas fotos antigas.
+# O site de antes de 01/01/2027 está guardado na branch site-anterior-2027-01-01.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sincronizar-eventos
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Buscar a prévia
+        run: git clone -q --depth 1 https://github.com/DiretoriaBDM/bardamassa-previa /tmp/previa
+      - name: Copiar
+        run: |
+          set -e
+          P=/tmp/previa
+          for f in index.html 404.html casa.css casa.js programacao.json sitemap.xml robots.txt tour/index.html caminhada/index.html eventos/index.html jogos-do-galo/index.html; do
+            test -s "$P/$f" || { echo "Falta $f na prévia"; exit 1; }
+          done
+          for d in tour caminhada eventos jogos-do-galo img fontes logos programacao; do
+            mkdir -p "$d"; rsync -a --delete "$P/$d/" "$d/"
+          done
+          for f in index.html 404.html casa.css casa.js programacao.json sitemap.xml robots.txt favicon.ico .nojekyll; do cp "$P/$f" .; done
+          cp "$P"/icone-*.png "$P"/og-*.jpg "$P"/escudo-*.png .
+          test "$(cat CNAME)" = "bardamassa.com.br"
+          echo "Tamanho do site: $(du -sh --exclude=.git . | cut -f1)"
+      - name: Publicar
+        run: |
+          set -e
+          git config user.name "Publicador do site"
+          git config user.email "actions@users.noreply.github.com"
+          git config http.postBuffer 157286400
+          # O GitHub recusa envio muito grande: as fotos do tour sobem em partes numa branch provisória
+          # e só no fim a main muda, de uma vez, com um commit só.
+          envia() { for t in 1 2 3 4; do git push -q "$@" && return 0; echo "Tentativa $t falhou"; sleep 20; done; return 1; }
+          BASE=$(git rev-parse HEAD)
+          ls tour/tiles | sort | split -l 20 - /tmp/parte-
+          for p in /tmp/parte-*; do
+            sed 's#^#tour/tiles/#' "$p" | git add -A --pathspec-from-file=-
+            git diff --cached --quiet && continue
+            git commit -q -m "Site: envio em partes"
+            envia -f origin HEAD:refs/heads/site-envio
+            echo "Enviado: $(basename "$p")"
+          done
+          git add -A
+          git reset -q --soft "$BASE"
+          if git diff --cached --quiet; then echo "Nada mudou."; exit 0; fi
+          git commit -q -m "Site publicado a partir da prévia"
+          git pull --rebase -q origin main
+          envia origin HEAD:main
+          git push -q origin --delete site-envio || true
