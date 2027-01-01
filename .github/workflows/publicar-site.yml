@@ -29,10 +29,10 @@ jobs:
         run: |
           set -e
           P=/tmp/previa
-          for f in index.html 404.html casa.css casa.js programacao.json sitemap.xml robots.txt tour/index.html caminhada/index.html eventos/index.html jogos-do-galo/index.html; do
+          for f in index.html 404.html casa.css casa.js programacao.json sitemap.xml robots.txt tour/index.html caminhada/index.html eventos/index.html aniversario/index.html empresas/index.html jogos-do-galo/index.html; do
             test -s "$P/$f" || { echo "Falta $f na prévia"; exit 1; }
           done
-          for d in tour caminhada eventos jogos-do-galo img fontes logos programacao; do
+          for d in tour caminhada eventos aniversario empresas jogos-do-galo img fontes logos programacao; do
             mkdir -p "$d"; rsync -a --delete "$P/$d/" "$d/"
           done
           for f in index.html 404.html casa.css casa.js programacao.json sitemap.xml robots.txt favicon.ico .nojekyll; do cp "$P/$f" .; done
