@@ -324,7 +324,7 @@ var SET={
 };
 /* Cantos da casa: [nome, ponto, giro, inclinação] */
 /* o canto 5 (kids e arcade) virou dois setores: a posição fica guardada para os endereços antigos não mudarem de lugar */
-var CASA=[['Bar e chopeiras',97,68,0],['Palco',66,-65,2],['Camisas do Galo',91,-88,3],['Escudo no teto',100,15,34],['Adega',43,-75,0],null,['Taças do Galo',14,95,0],['Loja do Galo',32,85,4],['Buffet',540,84,-6]];
+var CASA=[['Bar e chopeiras',97,68,0],['Palco',66,-65,2],['Camisas do Galo',91,-88,3],['Escudo no teto',100,15,34],['Adega',43,-75,0],null,['Taças do Galo',14,95,0],['Loja do Galo',501,76,4],['Buffet',540,84,-6]];
 var CAN=CASA.map(function(c,i){return c?i:-1}).filter(function(i){return i>=0});
 /* Ordem dos lugares: do mais longe para o mais perto do telão (distância medida pelas fotos). Camarote: da entrada para o fundo. O 1º de cada lista é onde o setor abre */
 var ORD={
@@ -358,6 +358,7 @@ function irSetor(k){
   canto=null;ir(SET[k].no)}
 function irCanto(i){if(!CASA[i]){irSetor('kids');return}var c=CASA[i];canto=i;ir(c[1],alvo(c[1],c[2],c[3],zoom()))}
 function ir(n,v){
+  if(!NOS[n]){n=TROCOU[n]||SET.esplanada.no;v=null;canto=null} // ponto que não existe mais: abre o mais próximo, nunca trava
   fechaAbertura();
   if(!pronto){pend=[n,v];marca(n);return}
   v=v||abreEm(n);
