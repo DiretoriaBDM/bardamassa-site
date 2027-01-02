@@ -7,6 +7,11 @@ name: Publicar o site (da prévia para o oficial)
 
 on:
   workflow_dispatch:
+    inputs:
+      so_tour:
+        description: "Só o tour (não mexe no resto do site)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -25,7 +30,18 @@ jobs:
           ref: main
       - name: Buscar a prévia
         run: git clone -q --depth 1 https://github.com/DiretoriaBDM/bardamassa-previa /tmp/previa
+      # Trava: se algum botão, seta ou link do tour apontar para algo que não existe, nada é publicado
+      - name: Conferir o tour
+        run: python3 /tmp/previa/scripts/confere_tour.py /tmp/previa
+      - name: Copiar só o tour
+        if: ${{ inputs.so_tour }}
+        run: |
+          set -e
+          test -s /tmp/previa/tour/index.html
+          rsync -a --delete /tmp/previa/tour/ tour/
+          test "$(cat CNAME)" = "bardamassa.com.br"
       - name: Copiar
+        if: ${{ !inputs.so_tour }}
         run: |
           set -e
           P=/tmp/previa
